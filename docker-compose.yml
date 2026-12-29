@@ -1,0 +1,49 @@
+# 一键启动整套服务：PostgreSQL + 后端 + 前端。
+#   docker compose up --build
+# 启动后访问 http://localhost:8080 。模型密钥等配置写在同目录的 .env 文件里。
+
+services:
+  db:
+    # 只用 PostgreSQL 的基础能力，不需要向量扩展。
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: devorchestra
+      POSTGRES_PASSWORD: devorchestra
+      POSTGRES_DB: devorchestra
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U devorchestra -d devorchestra"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      # 后端只认 DATABASE_URL 这一个入口，业务代码不区分数据库类型。
+      DATABASE_URL: postgresql+psycopg://devorchestra:devorchestra@db:5432/devorchestra
+      DATA_DIR: /app/data
+      CORS_ORIGINS: '["http://localhost:8080"]'
+      # 以下三项留空则无法真正调用模型（试运行预览仍可用），请在 .env 中填写。
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      # 生产环境务必更换，否则签发的登录令牌可被伪造。
+      SECRET_KEY: ${SECRET_KEY:-dev-only-secret-key-change-me-0123456789abcdef}
+    volumes:
+      - backend-data:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  backend-data:
