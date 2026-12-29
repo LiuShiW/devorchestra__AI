@@ -62,7 +62,7 @@ async def test_try_run_preview(client, token, session):
         json={
             "name": "pm",
             "display_name": "产品",
-            "prompt": "需求：{{project.name}}；备注：{{context.rag}}；{{unknown}}",
+            "prompt": "需求：{{project.name}}；{{project.requirement}}；备注：{{context.rag}}；{{unknown}}",
             "tools": ["read_file"],
         },
         headers=auth(token),
@@ -74,7 +74,7 @@ async def test_try_run_preview(client, token, session):
     )
     assert response.status_code == 200, response.text
     data = response.json()
-    assert data["system_prompt"] == "需求：demo；备注：；{{unknown}}"
+    assert data["system_prompt"] == "需求：demo；做登录页；备注：；{{unknown}}"
     assert data["tools"] == ["read_file"]
     assert data["missing_variables"] == ["unknown"]
 

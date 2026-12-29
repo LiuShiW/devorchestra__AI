@@ -187,7 +187,8 @@ async def _execute_inner(session, run: Run, wf_version: WorkflowVersion, project
     workspace = data_dir / "projects" / str(user_id) / str(project.id)
     workspace.mkdir(parents=True, exist_ok=True)
     variables = {
-        "project": {"name": project.name, "description": project.description},
+        # 需求存放在项目描述里；内置角色提示词通过 {{project.requirement}} 引用，所以两个名字都提供。
+        "project": {"name": project.name, "description": project.description, "requirement": project.description},
     }
     # 角色执行前先检索：从本项目以前各次运行的记录里找出与本次输入最相关的内容放进 {{context.rag}}。
     retrieval = build_context(

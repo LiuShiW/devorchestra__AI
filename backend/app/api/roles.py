@@ -174,7 +174,7 @@ async def try_run_role(
     # 变量优先级：请求自带的 variables > project.* > context.*
     variables: dict = {"context": {"rag": ""}}
     if project is not None:
-        variables["project"] = {"name": project.name, "description": project.description}
+        variables["project"] = {"name": project.name, "description": project.description, "requirement": project.description}
     variables.update(body.variables)
 
     workspace = _workspace_for(user, role, project)

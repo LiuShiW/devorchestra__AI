@@ -50,6 +50,17 @@ curl -N -H "Authorization: Bearer <token>" http://localhost:8000/api/workflows/r
 
 每次运行节点时，系统会把该项目下已完成运行的对话整理成项目记忆，再按本次运行的需求检索出最相关的内容，和需求一起交给角色。3000 字以内的短记忆整段保留，超过的长记忆切片后用 `BAAI/bge-small-zh-v1.5`（fastembed，首次使用时自动下载到数据目录）做向量检索，取最相关的 5 段。索引按用户和项目隔离；检索出错时长记忆退化为截断保留，运行照常进行，事件流里会多一条 `retrieval` 事件，其中的 `degraded` 为 `true`。
 
+### 前端
+
+```bash
+cd frontend
+npm install
+npm run dev    # http://localhost:5173，/api 请求自动转发到后端 8000 端口
+npm run build  # 产物在 frontend/dist/
+```
+
+页面包括登录、项目（需求编辑、工作区文件浏览与编辑、沙箱命令、ZIP 导入导出）、角色（提示词、模型、工具、交接对象，支持试运行和提示词预览）、工作流（表单编排五类节点，也可直接编辑 JSON，保存即生成新版本）、工作台（实时时间线、人工介入、历史运行）、知识库和设置。
+
 ## 测试
 
 ```bash
