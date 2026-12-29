@@ -51,7 +51,7 @@ async def session(tmp_path, monkeypatch) -> AsyncIterator[AsyncSession]:
         await admin.dispose()
         engine = create_async_engine(
             url,
-            connect_args={"server_settings": {"search_path": schema}},
+            connect_args={"options": f"-csearch_path={schema}"},
             execution_options={"schema_translate_map": {None: schema}},
         )
     else:
