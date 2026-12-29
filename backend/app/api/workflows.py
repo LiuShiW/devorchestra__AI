@@ -89,12 +89,16 @@ async def create_workflow(
 
 @router.post("/runs", response_model=RunRead, status_code=status.HTTP_201_CREATED)
 async def create_run(body: RunCreate, user: User = Depends(get_current_user), session: AsyncSession = Depends(get_session)):
-    """启动一次运行。"""
+    """启动一次运行。``stream`` 为假时等待运行结束（或暂停）再返回；为真时立即返回，进度走 SSE。"""
     if not is_llm_configured():
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="尚未配置大模型密钥（LLM_API_KEY）")
     project = await _get_project(body.project_id, user, session)
     try:
-        run = await workflow_service.start_run(session, project, user.id, body.workflow_id, body.version, body.input)
+        if body.stream:
+            run, _ = await workflow_service.create_run_record(session, project, user.id, body.workflow_id, body.version)
+            await workflow_service.start_run_in_background(run, user.id, body.input)
+        else:
+            run = await workflow_service.start_run(session, project, user.id, body.workflow_id, body.version, body.input)
     except LookupError as exc:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
     except WorkflowDefinitionError as exc:
@@ -129,7 +133,10 @@ async def resume_run(run_id: int, body: RunResume, user: User = Depends(get_curr
     run = await _get_run(run_id, user, session)
     if run.status != "interrupted":
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="该运行不在等待人工输入状态")
-    await workflow_service.resume_run(session, run, user.id, body.input)
+    if body.stream:
+        await workflow_service.resume_run_in_background(run, user.id, body.input)
+    else:
+        await workflow_service.resume_run(session, run, user.id, body.input)
     return _run_read(run, await _version_of(run, session))
 
 
@@ -222,5 +229,4 @@ async def _get_project(project_id: int, user: User, session: AsyncSession) -> Pr
     if project is None or project.user_id != user.id:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Project not found")
     return project
-
 

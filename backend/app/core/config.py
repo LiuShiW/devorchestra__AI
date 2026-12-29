@@ -35,6 +35,8 @@ class Settings(BaseSettings):
     LLM_TIMEOUT_SECONDS: float = 60.0
     # 数据目录：存放 SQLite 文件、试运行草稿区和项目工作区。
     DATA_DIR: str = "./data"
+    SSE_HEARTBEAT_SECONDS: float = 15.0
+    """SSE 连接空闲时发送保活注释行的间隔。"""
 
     # 命令沙箱：整条命令按分隔符拆段后逐段做白名单校验，输出超过上限保留头尾。
     CMD_TIMEOUT_SECONDS: int = 120

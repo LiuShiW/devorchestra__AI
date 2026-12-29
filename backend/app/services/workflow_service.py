@@ -1,12 +1,18 @@
 """工作流运行服务：加载定义和角色、编译状态图、执行并保存运行记录。"""
 
+import asyncio
+import logging
+from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
 
 from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession
+from langgraph.types import Command
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.core.config import get_settings
+from app.core.db import get_session_factory
+from app.core.events import bus
 from app.core.llm import create_chat_model
 from app.graph.checkpoint_store import build_checkpointer
 from app.graph.compiler import WorkflowDefinitionError, compile_workflow, initial_state
@@ -14,6 +20,14 @@ from app.models.project import Project
 from app.models.role import Role
 from app.models.run import Run
 from app.models.workflow import Workflow, WorkflowVersion
+
+logger = logging.getLogger(__name__)
+
+background_session_factory: Callable[[], async_sessionmaker[AsyncSession]] = get_session_factory
+"""后台运行获取会话工厂的入口；测试用它指向测试数据库。"""
+
+_background_tasks: set[asyncio.Task] = set()
+"""正在后台执行的运行；持有引用，避免任务被垃圾回收。"""
 
 
 async def load_roles(session: AsyncSession, user_id: int, definition: dict) -> dict[int, Role]:
@@ -34,8 +48,8 @@ async def load_roles(session: AsyncSession, user_id: int, definition: dict) -> d
     return roles
 
 
-async def start_run(session: AsyncSession, project: Project, user_id: int, workflow_id: int, version: int | None, text: str | None) -> Run:
-    """启动一次运行：取版本、编译、执行，并把结果写回运行记录。"""
+async def create_run_record(session: AsyncSession, project: Project, user_id: int, workflow_id: int, version: int | None) -> tuple[Run, WorkflowVersion]:
+    """新建一条运行记录并落库，返回记录和它要使用的版本；此时还没有开始执行。"""
     workflow = await session.get(Workflow, workflow_id)
     if workflow is None or workflow.user_id != user_id:
         raise LookupError("Workflow not found")
@@ -50,6 +64,13 @@ async def start_run(session: AsyncSession, project: Project, user_id: int, workf
     session.add(run)
     await session.flush()
     run.thread_id = f"run-{run.id}"
+    await session.commit()
+    return run, wf_version
+
+
+async def start_run(session: AsyncSession, project: Project, user_id: int, workflow_id: int, version: int | None, text: str | None) -> Run:
+    """启动一次运行并等待它结束（或暂停等待人工输入），返回更新后的运行记录。"""
+    run, wf_version = await create_run_record(session, project, user_id, workflow_id, version)
     await _execute(session, run, wf_version, project, user_id, text, resume=False)
     return run
 
@@ -62,8 +83,61 @@ async def resume_run(session: AsyncSession, run: Run, user_id: int, text: str) -
     return run
 
 
+async def start_run_in_background(run: Run, user_id: int, text: str | None) -> None:
+    """在后台执行一次运行：调用方立即返回，进度通过 SSE 接口观看。"""
+    _spawn(run.id, user_id, text, resume=False)
+
+
+async def resume_run_in_background(run: Run, user_id: int, text: str) -> None:
+    """在后台续跑一次暂停中的运行。"""
+    run.status = "running"
+    _spawn(run.id, user_id, text, resume=True)
+
+
+def _spawn(run_id: int, user_id: int, text: str | None, resume: bool) -> None:
+    task = asyncio.create_task(_run_in_background(run_id, user_id, text, resume))
+    _background_tasks.add(task)
+    task.add_done_callback(_background_tasks.discard)
+
+
+async def _run_in_background(run_id: int, user_id: int, text: str | None, resume: bool) -> None:
+    """后台任务的主体：自己开会话执行运行；失败时记录日志并通过事件告知客户端。"""
+    try:
+        async with background_session_factory()() as session:
+            run = await session.get(Run, run_id)
+            wf_version = await session.get(WorkflowVersion, run.workflow_version_id)
+            project = await session.get(Project, run.project_id)
+            await _execute(session, run, wf_version, project, user_id, text, resume)
+    except Exception:
+        # 运行失败的状态已经写库并推送给客户端，这里只记日志，不让后台任务无声结束。
+        logger.exception("后台运行 %s 失败", run_id)
+
+
 async def _execute(session, run: Run, wf_version: WorkflowVersion, project: Project, user_id: int, text: str | None, resume: bool) -> None:
-    """编译状态图并执行；resume 为真时把用户输入交回中断点。"""
+    """编译状态图并执行；resume 为真时把用户输入交回中断点。
+
+    先落盘再发事件：每一步状态变化都先提交到数据库，再推送给订阅者。
+    """
+    def emit(event_type: str, **data) -> None:
+        bus.publish(run.id, event_type, **data)
+
+    try:
+        await _execute_inner(session, run, wf_version, project, user_id, text, resume, emit)
+    except Exception as exc:
+        run.status = "failed"
+        run.finished_at = datetime.now(timezone.utc)
+        run.result = {"turns": (run.result or {}).get("turns", []), "error": str(exc)}
+        await session.commit()
+        emit("run_failed", error=str(exc))
+        raise
+    interrupted = (run.result or {}).get("pending_prompt")
+    if run.status == "interrupted":
+        emit("run_interrupted", prompt=interrupted)
+    else:
+        emit("run_finished", status=run.status)
+
+
+async def _execute_inner(session, run: Run, wf_version: WorkflowVersion, project: Project, user_id: int, text: str | None, resume: bool, emit) -> None:
     from langgraph.types import Command
 
     definition = wf_version.definition
@@ -82,13 +156,15 @@ async def _execute(session, run: Run, wf_version: WorkflowVersion, project: Proj
         workspace,
         variables,
         checkpointer=build_checkpointer(),
+        emit=emit,
     )
     config = {"configurable": {"thread_id": run.thread_id}, "recursion_limit": 200}
+    run.status = "running"
+    await session.commit()
+    emit("run_started", workflow_id=run.workflow_id, project_id=run.project_id, resumed=resume)
     if resume:
-        run.status = "running"
         result = await graph.ainvoke(Command(resume=text), config)
     else:
-        run.status = "running"
         result = await graph.ainvoke(initial_state(text or project.description or "请开始。"), config)
     interrupted = result.get("__interrupt__")
     if interrupted:

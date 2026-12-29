@@ -76,3 +76,17 @@ async def get_current_user(
         # 令牌有效但用户已被删除，同样视为未认证。
         raise unauthorized
     return user
+
+
+async def get_current_user_flexible(
+    credentials: HTTPAuthorizationCredentials | None = Depends(_bearer),
+    token: str | None = None,
+    session: AsyncSession = Depends(get_session),
+) -> User:
+    """同 get_current_user，另外接受 ``?token=`` 查询参数。
+
+    浏览器的 EventSource（SSE）不能设置请求头，只能把令牌放在地址里。
+    """
+    if credentials is None and token:
+        credentials = HTTPAuthorizationCredentials(scheme="Bearer", credentials=token)
+    return await get_current_user(credentials, session)

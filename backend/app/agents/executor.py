@@ -6,6 +6,7 @@
 """
 
 from dataclasses import dataclass, field
+from collections.abc import Callable
 from pathlib import Path
 
 from langchain_core.language_models.chat_models import BaseChatModel
@@ -64,8 +65,12 @@ class RoleExecutor:
         text: str,
         model: BaseChatModel,
         max_steps: int = DEFAULT_MAX_STEPS,
+        on_event: Callable[[str, dict], None] | None = None,
     ) -> RunResult:
-        """运行角色并把输入交给它，返回最终回复和工具调用记录。"""
+        """运行角色并把输入交给它，返回最终回复和工具调用记录。
+
+        ``on_event(事件类型, 数据)`` 可选：每发生一次工具调用或拿到结果时回调，用于实时推送进度。
+        """
         system_prompt, _ = self.system_prompt()
         # create_agent 是官方推荐的 ReAct Agent 入口，取代已废弃的 langgraph.prebuilt.create_react_agent。
         agent = create_agent(model, self.tools(), system_prompt=system_prompt)
@@ -89,6 +94,8 @@ class RoleExecutor:
                         for call in message.tool_calls:
                             pending[call["id"]] = call["name"]
                             steps.append(Step(call["name"], str(call["args"]), ""))
+                            if on_event:
+                                on_event("tool_call", {"tool": call["name"], "input": str(call["args"])})
                     elif isinstance(message, ToolMessage):
                         name = pending.get(message.tool_call_id, message.name or "")
                         output = message.content if isinstance(message.content, str) else str(message.content)
@@ -99,6 +106,8 @@ class RoleExecutor:
                                 break
                         else:
                             steps.append(Step(name, "", truncate(output)))
+                        if on_event:
+                            on_event("tool_result", {"tool": name, "output": truncate(output)})
 
         stopped_by = next((w for w in self.role.stop_words if w and w in final), None)
         return RunResult(final, steps, stopped_by, tokens or None)

@@ -63,12 +63,16 @@ class RunCreate(BaseModel):
     version: int | None = None
     # 给第一个角色的输入，不传则用项目描述。
     input: str | None = Field(default=None, max_length=20000)
+    # 为真时接口立即返回，运行在后台执行，进度通过 SSE 接口 /runs/{id}/events 获取。
+    stream: bool = False
 
 
 class RunResume(BaseModel):
     """人工介入后提交用户输入，继续运行。"""
 
     input: str = Field(min_length=1, max_length=20000)
+    # 为真时接口立即返回，续跑在后台执行，进度通过 SSE 接口获取。
+    stream: bool = False
 
 
 class RunRead(BaseModel):

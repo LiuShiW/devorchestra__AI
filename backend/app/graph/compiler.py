@@ -33,6 +33,13 @@ LOOP_THRESHOLD = 3
 DEFAULT_MAX_ROUNDS = 2
 """条件节点不设置 max_rounds 时的回退上限。"""
 
+Emit = Callable[..., None]
+"""进度回调：``emit(事件类型, **数据)``。运行过程中不访问数据库，只把发生的事情报出去。"""
+
+
+def _noop_emit(*args, **kwargs) -> None:
+    """没有订阅者时的空回调。"""
+
 
 class WorkflowDefinitionError(ValueError):
     """工作流定义不合法。"""
@@ -67,11 +74,12 @@ NodeFunc = Callable[[GraphState], Awaitable[dict]]
 class _Context:
     """编译期间共享的对象：角色定义、模型工厂、工作区和提示词变量。"""
 
-    def __init__(self, roles: dict[int, Role], model_factory, workspace, variables: dict):
+    def __init__(self, roles: dict[int, Role], model_factory, workspace, variables: dict, emit: Emit | None = None):
         self.roles = roles
         self.model_factory = model_factory
         self.workspace = workspace
         self.variables = variables
+        self.emit = emit or _noop_emit
         self.nodes: dict[str, dict] = {}
         self.next_of: dict[str, list[str]] = {}
 
@@ -131,11 +139,13 @@ def _make_node(node_id: str, ctx: _Context) -> NodeFunc:
         async def role_node(state: GraphState) -> dict:
             if state.get("status") in {"loop_detected", "step_limit"}:
                 return {"steps": 1}
+            ctx.emit("node_started", node=node_id, node_type="role", role=role.name, display_name=role.display_name)
             if state.get("steps", 0) + 1 > MAX_STEPS:
                 return {"steps": 1, "status": "step_limit"}
             current = state.get("output", "")
             # 把当前角色接到已有记录后面，检查最近窗口内是否反复出现同一对交接。
             if _detect_loop(state.get("turns", []) + [{"role": role.name}]):
+                ctx.emit("turn", role=role.name, display_name=role.display_name, content="检测到角色间循环，运行已停止。")
                 return {
                     "turns": [{"role": role.name, "display_name": role.display_name, "content": "检测到角色间循环，运行已停止。"}],
                     "steps": 1,
@@ -143,12 +153,17 @@ def _make_node(node_id: str, ctx: _Context) -> NodeFunc:
                 }
             executor = RoleExecutor(role, ctx.workspace, ctx.variables)
             model = ctx.model_factory(role)
-            result = await executor.run(current or "请开始。", model)
+            result = await executor.run(
+                current or "请开始。",
+                model,
+                on_event=lambda kind, data, _role=role: ctx.emit(kind, role=_role.name, **data),
+            )
             turn = {"role": role.name, "display_name": role.display_name, "content": result.content}
             if result.steps:
                 turn["tools"] = [
                     {"tool": s.tool, "input": s.input, "output": s.output} for s in result.steps
                 ]
+            ctx.emit("turn", role=role.name, display_name=role.display_name, content=result.content)
             return {"turns": [turn], "output": result.content, "steps": 1}
 
         return role_node
@@ -160,6 +175,7 @@ def _make_node(node_id: str, ctx: _Context) -> NodeFunc:
             # interrupt 让图在这里暂停并写入检查点；用户提交后从检查点恢复，返回值即用户输入。
             user_input = interrupt({"prompt": prompt, "output": state.get("output", "")})
             text = str(user_input)
+            ctx.emit("turn", role="user", display_name="用户", content=text)
             return {
                 "turns": [{"role": "user", "display_name": "用户", "content": text}],
                 "output": text,
@@ -186,6 +202,7 @@ def _make_node(node_id: str, ctx: _Context) -> NodeFunc:
             if limit and rounds[goto] > limit and goto != default_goto:
                 # 回退次数用尽：按默认分支继续，避免在返工循环里出不来。
                 goto = default_goto
+            ctx.emit("branch", node=node_id, goto=goto)
             return {"rounds": rounds, "branch": goto, "steps": 1}
 
         return condition_node
@@ -195,6 +212,7 @@ def _make_node(node_id: str, ctx: _Context) -> NodeFunc:
 
         async def parallel_node(state: GraphState) -> dict:
             # 每条分支编译成独立子图并行执行；分支里的角色节点共享同一份输入。
+            ctx.emit("node_started", node=node_id, node_type="parallel", branches=len(branches))
             subgraphs = [compile_workflow(_sub_definition(branch, ctx), ctx.roles, ctx.model_factory, ctx.workspace, ctx.variables) for branch in branches]
             results = await asyncio.gather(*(g.ainvoke(dict(state)) for g in subgraphs))
             merged: dict = {"steps": 1}
@@ -264,15 +282,17 @@ def compile_workflow(
     workspace,
     variables: dict | None = None,
     checkpointer: BaseCheckpointSaver | None = None,
+    emit: Emit | None = None,
 ) -> "StateGraph":
     """把工作流定义编译成 LangGraph 状态图。
 
     ``roles`` 是角色 ID 到角色对象的映射（必须属于当前用户）；
     ``model_factory(role)`` 为角色创建模型；``workspace`` 是文件工具的工作区；
-    ``checkpointer`` 传入后支持人工介入暂停和续跑。
+    ``checkpointer`` 传入后支持人工介入暂停和续跑；
+    ``emit(事件类型, **数据)`` 在每个节点开始、角色发言、工具调用和条件分支时被调用，用于实时推送进度。
     """
     index = _validate(definition, roles)
-    ctx = _Context(roles, model_factory, workspace, variables or {})
+    ctx = _Context(roles, model_factory, workspace, variables or {}, emit)
     ctx.nodes = index
     for node_id, node in index.items():
         nxt = node.get("next", [])

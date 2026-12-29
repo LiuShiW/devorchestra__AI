@@ -6,7 +6,7 @@
 
 - 角色不限数量：自定义名称、提示词、模型、工具和交接对象
 - 工作流编排：角色、并行、人工介入、条件、结束五类节点，按版本发布
-- 实时运行时间线、断点续跑
+- 实时运行时间线（SSE 推送，支持断线续传）、人工介入后续跑
 - 服务端工作区、沙箱命令执行、ZIP 导入导出
 - 基于 RAG 的长记忆检索
 
@@ -31,6 +31,19 @@ uvicorn app.main:app --reload  # http://localhost:8000/docs
 ```
 
 数据库后端由环境变量 `DATABASE_URL` 决定，默认使用 SQLite；切换到 PostgreSQL 只需修改该变量。
+
+### 实时进度
+
+启动运行时传 `"stream": true`，接口立即返回，运行在后台执行，进度通过 SSE 接口获取：
+
+```bash
+# 请求头 Authorization: Bearer <token>，或使用 ?token=<token>（浏览器 EventSource 不能设置请求头）
+curl -N -H "Authorization: Bearer <token>" http://localhost:8000/api/workflows/runs/<run_id>/events
+```
+
+事件按顺序推送：`run_started` → `node_started`（节点开始）→ `tool_call` / `tool_result`（工具调用）→ `turn`（角色发言）→ `branch`（条件分支走向）→ `run_finished` 或 `run_failed`。每条事件带递增的 `seq`，断线后带上请求头 `Last-Event-ID` 重连即可从断点续传。运行进入人工介入时推送 `run_interrupted`，此时流保持打开；调用续跑接口（同样可传 `"stream": true`）后会继续推送后续事件。
+
+事件记录保存在进程内存中（每次运行最多保留 1000 条），服务重启后通过运行状态补发当前状态。
 
 ## 测试
 

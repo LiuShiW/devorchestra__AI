@@ -1,7 +1,6 @@
 """pytest 公共夹具：数据库会话、HTTP 客户端和已登录令牌。"""
 
 import os
-import tempfile
 from collections.abc import AsyncIterator
 
 import pytest
@@ -9,9 +8,12 @@ from httpx import ASGITransport, AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.core.db import create_db_engine, get_session
+from app.core.events import bus
+from app.core.events import bus
 from app.core.config import Settings, get_settings
 from app.main import app
 from app.models.base import Base
+from app.services import workflow_service
 
 # 设置 TEST_DATABASE_URL 可让同一套测试跑在其他数据库上（CI 用它跑 PostgreSQL）。
 TEST_DATABASE_URL = os.environ.get("TEST_DATABASE_URL")
@@ -29,14 +31,18 @@ def isolated_data_dir(tmp_path, monkeypatch) -> None:
     get_settings.cache_clear()
 
 @pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
+async def session(monkeypatch) -> AsyncIterator[AsyncSession]:
     """每个测试新建一个干净的数据库并建好全部表，测试之间互不影响。"""
     url = TEST_DATABASE_URL or "sqlite+aiosqlite:///:memory:"
+    # 每个测试都是全新数据库，运行 ID 从 1 重新开始，事件总线也要清空，避免重放上一个测试的事件。
+    bus.clear()
     # create_all 仅用于测试；生产的表结构由 Alembic 迁移管理。
     engine = create_db_engine(url)
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
     factory = async_sessionmaker(engine, expire_on_commit=False)
+    # 后台运行（stream 模式）自己开会话，必须和本测试用同一个数据库。
+    monkeypatch.setattr(workflow_service, "background_session_factory", lambda: factory)
     async with factory() as s:
         yield s
     await engine.dispose()
