@@ -132,8 +132,7 @@ async def test_run_injects_rag_context(client, token, scripted, fake_embedder) -
     # 第二次运行：第一次的记录很短，整段进入上下文。
     second = (await client.post("/api/workflows/runs", json={"project_id": project, "workflow_id": wf, "input": "第二次"}, headers={"Authorization": f"Bearer {token}"})).json()
     assert second["status"] == "completed"
-    prompt = next((p for p in scripted.prompts if p.startswith("pm|") and "run-1" in p), None)
-    assert prompt is not None, {"first": first, "second": second, "prompts": scripted.prompts}
+    prompt = next(p for p in scripted.prompts if p.startswith("pm|") and "run-1" in p)
     assert "[run-1]" in prompt and "pm：需求已澄清" in prompt and "dev：开发完成" in prompt
     assert "历史：\n请回复。" not in prompt
 

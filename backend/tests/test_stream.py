@@ -206,8 +206,6 @@ async def test_events_survive_restart(client, token, scripted) -> None:
     project = await _project(client, token)
     run_id = (await client.post("/api/workflows/runs", json={"project_id": project, "workflow_id": wf}, headers={"Authorization": f"Bearer {token}"})).json()["id"]
     before = await _stream(client, f"/api/workflows/runs/{run_id}/events", {"Authorization": f"Bearer {token}"})
-    diag = {"before": before, "buffer": [(e.type, e.seq) for e in bus._buffers.get(run_id, [])],
-            "run": (await client.get(f"/api/workflows/runs/{run_id}", headers={"Authorization": f"Bearer {token}"})).json()}
     bus.clear()
     assert bus.buffered_seqs(run_id) == set()
 
