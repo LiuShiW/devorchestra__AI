@@ -36,6 +36,8 @@ async def stream_run_events(
     after = last_event_id or 0
     queue = bus.subscribe(run_id, after=after, prefill=await _missing_from_db(run_id, after, session))
     await _announce_current_state(run)
+    # 读完了就结束事务：事件流会持续很久，SQLite 下一个未结束的读事务会挡住后台运行写入事件。
+    await session.commit()
     heartbeat = get_settings().SSE_HEARTBEAT_SECONDS
     return StreamingResponse(
         _until_client_disconnects(run_id, queue, heartbeat),

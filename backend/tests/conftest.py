@@ -30,7 +30,7 @@ def isolated_data_dir(tmp_path, monkeypatch) -> None:
     get_settings.cache_clear()
 
 @pytest.fixture
-async def session(monkeypatch) -> AsyncIterator[AsyncSession]:
+async def session(tmp_path, monkeypatch) -> AsyncIterator[AsyncSession]:
     """每个测试新建一个干净的数据库并建好全部表，测试之间互不影响。"""
     # 用文件数据库而不是内存数据库：内存库只能共用一个连接，后台运行、事件写入各自开会话时会互相干扰
     # （Linux 上表现为事件落库和运行结果被回滚）；文件库和实际部署一致。
