@@ -40,3 +40,9 @@ python -m pytest tests -q
 ```
 
 设置 `TEST_DATABASE_URL` 可让同一套测试在其他数据库上运行，CI 中会分别跑 SQLite 和 PostgreSQL。
+
+## 开发规范
+
+- 代码注释统一使用简洁的中文：模块用 docstring 说明用途，函数、类和关键逻辑说明「做什么、为什么这样做」，不逐行翻译代码；复杂或不易理解的代码块必须有注释。
+- 数据库连接只通过 `backend/app/core/config.py` 的 `DATABASE_URL` 配置，模型只使用 SQLAlchemy 通用类型，表结构变更通过 Alembic 迁移管理。
+- 唯一例外是 `backend/alembic.ini`：Alembic 命令行按系统默认编码读取它，Windows 下写入中文注释会导致解码失败，因此该文件保持纯 ASCII。

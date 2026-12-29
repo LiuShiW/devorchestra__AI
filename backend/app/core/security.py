@@ -1,4 +1,4 @@
-"""Password hashing and JWT helpers."""
+"""密码哈希与 JWT 工具。"""
 
 import hashlib
 import hmac
@@ -15,16 +15,19 @@ from app.core.db import get_session
 from app.models.user import User
 
 _PBKDF2_ITERATIONS = 200_000
+# PBKDF2 迭代次数；数值写入哈希串，今后调高也不影响旧密码校验。
 _bearer = HTTPBearer(auto_error=False)
 
 
 def hash_password(password: str) -> str:
+    """加盐哈希，格式：算法$迭代次数$盐$摘要。"""
     salt = secrets.token_bytes(16)
     digest = hashlib.pbkdf2_hmac("sha256", password.encode(), salt, _PBKDF2_ITERATIONS)
     return f"pbkdf2_sha256${_PBKDF2_ITERATIONS}${salt.hex()}${digest.hex()}"
 
 
 def verify_password(password: str, password_hash: str) -> bool:
+    """按哈希串里记录的参数重新计算并做恒定时间比较，防止时序攻击。"""
     try:
         algo, iterations, salt_hex, digest_hex = password_hash.split("$")
         if algo != "pbkdf2_sha256":
@@ -37,6 +40,7 @@ def verify_password(password: str, password_hash: str) -> bool:
 
 
 def create_access_token(user_id: int) -> str:
+    """签发访问令牌，sub 存用户 ID，带签发时间和过期时间。"""
     settings = get_settings()
     now = datetime.now(timezone.utc)
     payload = {
@@ -48,6 +52,7 @@ def create_access_token(user_id: int) -> str:
 
 
 def decode_token(token: str) -> int | None:
+    """校验令牌并返回用户 ID；令牌无效或过期时返回 None。"""
     try:
         payload = jwt.decode(token, get_settings().SECRET_KEY, algorithms=[get_settings().JWT_ALGORITHM])
         return int(payload["sub"])
@@ -59,6 +64,7 @@ async def get_current_user(
     credentials: HTTPAuthorizationCredentials | None = Depends(_bearer),
     session: AsyncSession = Depends(get_session),
 ) -> User:
+    """FastAPI 依赖：从 Authorization: Bearer 头解析出当前用户，失败返回 401。"""
     unauthorized = HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Not authenticated")
     if credentials is None:
         raise unauthorized
@@ -67,5 +73,6 @@ async def get_current_user(
         raise unauthorized
     user = await session.get(User, user_id)
     if user is None:
+        # 令牌有效但用户已被删除，同样视为未认证。
         raise unauthorized
     return user

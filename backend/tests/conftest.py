@@ -1,3 +1,5 @@
+"""pytest 公共夹具：数据库会话、HTTP 客户端和已登录令牌。"""
+
 import os
 from collections.abc import AsyncIterator
 
@@ -9,14 +11,15 @@ from app.core.db import create_db_engine, get_session
 from app.main import app
 from app.models.base import Base
 
-# Set TEST_DATABASE_URL to run the same suite against another backend (CI uses PostgreSQL).
+# 设置 TEST_DATABASE_URL 可让同一套测试跑在其他数据库上（CI 用它跑 PostgreSQL）。
 TEST_DATABASE_URL = os.environ.get("TEST_DATABASE_URL")
 
 
 @pytest.fixture
 async def session() -> AsyncIterator[AsyncSession]:
-    """Fresh schema per test on the configured backend."""
+    """每个测试新建一个干净的数据库并建好全部表，测试之间互不影响。"""
     url = TEST_DATABASE_URL or "sqlite+aiosqlite:///:memory:"
+    # create_all 仅用于测试；生产的表结构由 Alembic 迁移管理。
     engine = create_db_engine(url)
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
@@ -28,6 +31,7 @@ async def session() -> AsyncIterator[AsyncSession]:
 
 @pytest.fixture
 async def client(session: AsyncSession) -> AsyncIterator[AsyncClient]:
+    """HTTP 客户端；把应用的数据库会话替换为本测试的会话。"""
     async def override() -> AsyncIterator[AsyncSession]:
         yield session
 
@@ -40,10 +44,12 @@ async def client(session: AsyncSession) -> AsyncIterator[AsyncClient]:
 
 @pytest.fixture
 async def token(client: AsyncClient) -> str:
+    """注册一个用户并返回其访问令牌。"""
     resp = await client.post("/api/auth/register", json={"username": "alice", "password": "secret-password"})
     assert resp.status_code == 201, resp.text
     return resp.json()["access_token"]
 
 
 def auth(token: str) -> dict[str, str]:
+    """构造带 Bearer 令牌的请求头。"""
     return {"Authorization": f"Bearer {token}"}

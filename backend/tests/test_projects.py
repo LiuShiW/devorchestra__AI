@@ -1,11 +1,15 @@
+"""项目接口测试。"""
+
 from tests.conftest import auth
 
 
 async def test_projects_require_login(client):
+    """未登录不能访问项目列表。"""
     assert (await client.get("/api/projects")).status_code == 401
 
 
 async def test_project_crud(client, token):
+    """项目的完整增删改查流程。"""
     headers = auth(token)
     created = await client.post(
         "/api/projects", json={"name": "Demo", "description": "first"}, headers=headers
@@ -30,6 +34,7 @@ async def test_project_crud(client, token):
 
 
 async def test_project_is_invisible_to_other_users(client, token):
+    """用户看不到其他用户的项目。"""
     created = await client.post("/api/projects", json={"name": "Private"}, headers=auth(token))
     project_id = created.json()["id"]
 
@@ -41,6 +46,7 @@ async def test_project_is_invisible_to_other_users(client, token):
 
 
 async def test_health(client):
+    """健康检查接口返回 ok。"""
     resp = await client.get("/api/health")
     assert resp.status_code == 200
     assert resp.json()["status"] == "ok"

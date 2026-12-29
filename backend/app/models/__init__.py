@@ -1,4 +1,4 @@
-"""Import every model so ``Base.metadata`` is complete."""
+"""导入全部模型，确保 ``Base.metadata`` 完整（迁移和建表都依赖它）。"""
 
 from app.models.base import Base, TimestampMixin
 from app.models.project import Project

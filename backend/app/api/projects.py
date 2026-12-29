@@ -1,3 +1,5 @@
+"""项目接口：项目的增删改查，所有操作只作用于当前用户自己的项目。"""
+
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -12,6 +14,7 @@ router = APIRouter()
 
 
 async def _get_owned(project_id: int, user: User, session: AsyncSession) -> Project:
+    """按 ID 取项目并校验归属；不是自己的项目一律按「不存在」处理（404），不泄露他人数据。"""
     project = await session.get(Project, project_id)
     if project is None or project.user_id != user.id:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Project not found")
@@ -20,6 +23,7 @@ async def _get_owned(project_id: int, user: User, session: AsyncSession) -> Proj
 
 @router.get("", response_model=list[ProjectRead])
 async def list_projects(user: User = Depends(get_current_user), session: AsyncSession = Depends(get_session)):
+    """按创建时间倒序列出当前用户的项目。"""
     rows = await session.scalars(
         select(Project).where(Project.user_id == user.id).order_by(Project.id.desc())
     )
@@ -32,6 +36,7 @@ async def create_project(
     user: User = Depends(get_current_user),
     session: AsyncSession = Depends(get_session),
 ) -> ProjectRead:
+    """新建项目，状态默认为 active。"""
     project = Project(user_id=user.id, name=body.name, description=body.description)
     session.add(project)
     await session.commit()
@@ -43,6 +48,7 @@ async def create_project(
 async def get_project(
     project_id: int, user: User = Depends(get_current_user), session: AsyncSession = Depends(get_session)
 ) -> ProjectRead:
+    """取单个项目详情。"""
     return ProjectRead.model_validate(await _get_owned(project_id, user, session))
 
 
@@ -53,6 +59,7 @@ async def update_project(
     user: User = Depends(get_current_user),
     session: AsyncSession = Depends(get_session),
 ) -> ProjectRead:
+    """更新项目：只修改请求中出现的字段（exclude_unset）。"""
     project = await _get_owned(project_id, user, session)
     for field, value in body.model_dump(exclude_unset=True).items():
         setattr(project, field, value)
@@ -65,6 +72,7 @@ async def update_project(
 async def delete_project(
     project_id: int, user: User = Depends(get_current_user), session: AsyncSession = Depends(get_session)
 ) -> None:
+    """删除项目。"""
     project = await _get_owned(project_id, user, session)
     await session.delete(project)
     await session.commit()

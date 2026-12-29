@@ -1,4 +1,4 @@
-"""initial schema
+"""初始表结构：用户、项目、工作流、工作流版本、角色、运行记录。
 
 Revision ID: 0001
 Revises:
@@ -15,6 +15,7 @@ depends_on = None
 
 
 def upgrade() -> None:
+    """创建全部表和索引。约束名用 op.f() 固定，与模型里的命名约定保持一致。"""
     op.create_table(
         "users",
         sa.Column("id", sa.Integer(), nullable=False),
@@ -110,6 +111,7 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
+    """按依赖关系的反序删表：先删引用方，再删被引用方。"""
     op.drop_index(op.f("ix_runs_project_id"), table_name="runs")
     op.drop_table("runs")
     op.drop_index(op.f("ix_roles_user_id"), table_name="roles")

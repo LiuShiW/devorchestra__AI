@@ -1,3 +1,5 @@
+"""路由汇总：所有业务路由统一挂在 ``/api`` 前缀下。"""
+
 from fastapi import APIRouter
 
 from app.api import auth, projects

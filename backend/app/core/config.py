@@ -1,12 +1,12 @@
-"""Application settings.
+"""应用配置。
 
-``DATABASE_URL`` is the single entry point for the database backend:
+``DATABASE_URL`` 是数据库后端的唯一入口：
 
-* SQLite (default):      ``sqlite+aiosqlite:///./data/app.db``
-* PostgreSQL (phase 2):   ``postgresql+psycopg://user:pass@host:5432/devorchestra``
+* SQLite（默认）： ``sqlite+aiosqlite:///./data/app.db``
+* PostgreSQL（第二期）： ``postgresql+psycopg://user:pass@host:5432/devorchestra``
 
-Switching backends must only require changing this value; business code
-never reads the dialect.
+切换数据库后端只需修改这个值；业务代码不得判断方言。
+配置来源优先级：环境变量 > .env 文件 > 默认值。
 """
 
 from functools import lru_cache
@@ -15,6 +15,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
+    """全部可配置项。新增配置一律加在这里，禁止在别处读取环境变量。"""
+
     model_config = SettingsConfigDict(
         env_file=".env", env_file_encoding="utf-8", extra="ignore"
     )
@@ -27,9 +29,11 @@ class Settings(BaseSettings):
 
     @property
     def is_sqlite(self) -> bool:
+        """是否使用 SQLite；方言判断只允许出现在 core 层。"""
         return self.DATABASE_URL.startswith("sqlite")
 
 
 @lru_cache
 def get_settings() -> Settings:
+    """进程内缓存的配置单例，避免重复解析 .env。"""
     return Settings()
