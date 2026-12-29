@@ -150,8 +150,8 @@ backend/tests/test_workspace.py::test_run_command_endpoint PASSED
 =================================== FAILURES ===================================
 _________________________ test_run_injects_rag_context _________________________
 
-client = <httpx.AsyncClient object at 0x7ff3a14a3140>
-token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiaWF0IjoxNzk4NTQwNDUzLCJleHAiOjE3OTkxNDUyNTN9.5byQw1MfBCoiisy3djACVsiSvEdu6Bfp1ZMHWp8lurk'
+client = <httpx.AsyncClient object at 0x7f3a0b59a510>
+token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiaWF0IjoxNzk4NTUxOTcxLCJleHAiOjE3OTkxNTY3NzF9.yQHJiHjo2n2FDA4CVEjj-s-xAlw2PEki36PFCCWsJe0'
 scripted = ScriptedModel(metadata={'lc_versions': {'langchain-core': '1.9.8', 'langchain': '1.7.1'}}, replies={'pm': '需求已澄清', 'dev': '开发完成'}, calls=4, prompts=['pm|历史：\n请回复。', 'dev|你是dev', 'pm|历史：\n请回复。', 'dev|你是dev'])
 fake_embedder = <class 'tests.test_rag.FakeEmbedder'>
 
@@ -175,131 +175,18 @@ fake_embedder = <class 'tests.test_rag.FakeEmbedder'>
         # 第二次运行：第一次的记录很短，整段进入上下文。
         second = (await client.post("/api/workflows/runs", json={"project_id": project, "workflow_id": wf, "input": "第二次"}, headers={"Authorization": f"Bearer {token}"})).json()
         assert second["status"] == "completed"
->       prompt = next(p for p in scripted.prompts if p.startswith("pm|") and "run-1" in p)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       StopIteration
+        prompt = next((p for p in scripted.prompts if p.startswith("pm|") and "run-1" in p), None)
+>       assert prompt is not None, {"first": first, "second": second, "prompts": scripted.prompts}
+E       AssertionError: {'first': {'id': 1, 'project_id': 1, 'workflow_id': 1, 'workflow_version_id': 1, ...}, 'second': {'id': 2, 'project_id': 1, 'workflow_id': 1, 'workflow_version_id': 1, ...}, 'prompts': ['pm|历史：
+E         请回复。', 'dev|你是dev', 'pm|历史：
+E         请回复。', 'dev|你是dev']}
+E       assert None is not None
 
-backend/tests/test_rag.py:135: StopIteration
-
-The above exception was the direct cause of the following exception:
-
-self = <Coroutine test_run_injects_rag_context>
-
-    def runtest(self) -> None:
-        runner_fixture_id = f"_{self._loop_scope}_scoped_runner"
-        runner = self._request.getfixturevalue(runner_fixture_id)
-        context = contextvars.copy_context()
-        synchronized_obj = _synchronize_coroutine(
-            getattr(*self._synchronization_target_attr), runner, context
-        )
-        with MonkeyPatch.context() as c:
-            c.setattr(*self._synchronization_target_attr, synchronized_obj)
->           super().runtest()
-
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:576: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-
-args = ()
-kwargs = {'client': <httpx.AsyncClient object at 0x7ff3a14a3140>, 'token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIi...ts=['pm|历史：\n请回复。', 'dev|你是dev', 'pm|历史：\n请回复。', 'dev|你是dev']), 'fake_embedder': <class 'tests.test_rag.FakeEmbedder'>}
-
-    @functools.wraps(func)
-    def inner(*args, **kwargs):
-        coro = func(*args, **kwargs)
->       runner.run(coro, context=context)
-
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:915: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-
-self = <asyncio.runners.Runner object at 0x7ff3a14a0620>
-coro = <coroutine object test_run_injects_rag_context at 0x564b6b36a5c0>
-context = <_contextvars.Context object at 0x7ff3a31f7ec0>
-
-    def run(self, coro, *, context=None):
-        """Run a coroutine inside the embedded event loop."""
-        if not coroutines.iscoroutine(coro):
-            raise ValueError("a coroutine was expected, got {!r}".format(coro))
-    
-        if events._get_running_loop() is not None:
-            # fail fast with short traceback
-            raise RuntimeError(
-                "Runner.run() cannot be called from a running event loop")
-    
-        self._lazy_init()
-    
-        if context is None:
-            context = self._context
-        task = self._loop.create_task(coro, context=context)
-    
-        if (threading.current_thread() is threading.main_thread()
-            and signal.getsignal(signal.SIGINT) is signal.default_int_handler
-        ):
-            sigint_handler = functools.partial(self._on_sigint, main_task=task)
-            try:
-                signal.signal(signal.SIGINT, sigint_handler)
-            except ValueError:
-                # `signal.signal` may throw if `threading.main_thread` does
-                # not support signals (e.g. embedded interpreter with signals
-                # not registered - see gh-91880)
-                sigint_handler = None
-        else:
-            sigint_handler = None
-    
-        self._interrupt_count = 0
-        try:
->           return self._loop.run_until_complete(task)
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py:118: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-
-self = <_UnixSelectorEventLoop running=False closed=False debug=False>
-future = <Task finished name='Task-164' coro=<test_run_injects_rag_context() done, defined at /home/runner/work/devorchestra__AI/devorchestra__AI/backend/tests/test_rag.py:115> exception=RuntimeError('coroutine raised StopIteration')>
-
-    def run_until_complete(self, future):
-        """Run until the Future is done.
-    
-        If the argument is a coroutine, it is wrapped in a Task.
-    
-        WARNING: It would be disastrous to call run_until_complete()
-        with the same coroutine twice -- it would wrap it in two
-        different Tasks and that can't be good.
-    
-        Return the Future's result, or raise its exception.
-        """
-        self._check_closed()
-        self._check_running()
-    
-        new_task = not futures.isfuture(future)
-        future = tasks.ensure_future(future, loop=self)
-        if new_task:
-            # An exception is raised if the future didn't complete, so there
-            # is no need to log the "destroy pending task" message
-            future._log_destroy_pending = False
-    
-        future.add_done_callback(_run_until_complete_cb)
-        try:
-            self.run_forever()
-        except:
-            if new_task and future.done() and not future.cancelled():
-                # The coroutine raised a BaseException. Consume the exception
-                # to not log a warning, the caller doesn't have access to the
-                # local task.
-                future.exception()
-            raise
-        finally:
-            future.remove_done_callback(_run_until_complete_cb)
-        if not future.done():
-            raise RuntimeError('Event loop stopped before Future completed.')
-    
->       return future.result()
-               ^^^^^^^^^^^^^^^
-E       RuntimeError: coroutine raised StopIteration
-
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py:691: RuntimeError
+backend/tests/test_rag.py:136: AssertionError
 _______________________ test_stream_run_pushes_progress ________________________
 
-client = <httpx.AsyncClient object at 0x7ff3a14cfe00>
-token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiaWF0IjoxNzk4NTQwNDU0LCJleHAiOjE3OTkxNDUyNTR9.D5_V3AFhpNEMQBiCFf8R9hrhgoA-mnLnaipGvbgCgP8'
+client = <httpx.AsyncClient object at 0x7f3a0b57eb10>
+token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiaWF0IjoxNzk4NTUxOTcxLCJleHAiOjE3OTkxNTY3NzF9.yQHJiHjo2n2FDA4CVEjj-s-xAlw2PEki36PFCCWsJe0'
 scripted = ScriptedModel(metadata={'lc_versions': {'langchain-core': '1.9.8', 'langchain': '1.7.1'}}, replies={'pm': '需求已澄清', 'dev': '开发完成'}, calls=2, prompts=['pm|你是pm', 'dev|你是dev'])
 
     async def test_stream_run_pushes_progress(client, token, scripted) -> None:
@@ -342,8 +229,8 @@ E         + running
 backend/tests/test_stream.py:103: AssertionError
 _____________ test_interrupted_run_keeps_stream_open_until_resume ______________
 
-client = <httpx.AsyncClient object at 0x7ff3a1456180>
-token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiaWF0IjoxNzk4NTQwNDU0LCJleHAiOjE3OTkxNDUyNTR9.D5_V3AFhpNEMQBiCFf8R9hrhgoA-mnLnaipGvbgCgP8'
+client = <httpx.AsyncClient object at 0x7f3a0b57fc20>
+token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiaWF0IjoxNzk4NTUxOTcyLCJleHAiOjE3OTkxNTY3NzJ9.bbec9fcUazU0UPKW5GV0vHZ6g5TNYgmE7fAKn_U3n20'
 scripted = ScriptedModel(metadata={'lc_versions': {'langchain-core': '1.9.8', 'langchain': '1.7.1'}}, replies={'dev': '初版完成', 'reviewer': '评审通过'}, calls=1, prompts=['dev|你是dev'])
 
     async def test_interrupted_run_keeps_stream_open_until_resume(client, token, scripted) -> None:
@@ -380,8 +267,8 @@ E         + running
 backend/tests/test_stream.py:159: AssertionError
 _________________________ test_events_survive_restart __________________________
 
-client = <httpx.AsyncClient object at 0x7ff3a1456630>
-token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiaWF0IjoxNzk4NTQwNDU0LCJleHAiOjE3OTkxNDUyNTR9.D5_V3AFhpNEMQBiCFf8R9hrhgoA-mnLnaipGvbgCgP8'
+client = <httpx.AsyncClient object at 0x7f3a0a2e22d0>
+token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiaWF0IjoxNzk4NTUxOTcyLCJleHAiOjE3OTkxNTY3NzJ9.bbec9fcUazU0UPKW5GV0vHZ6g5TNYgmE7fAKn_U3n20'
 scripted = ScriptedModel(metadata={'lc_versions': {'langchain-core': '1.9.8', 'langchain': '1.7.1'}}, replies={'pm': '需求澄清', 'dev': '开发完成'}, calls=2, prompts=['pm|你是pm', 'dev|你是dev'])
 
     async def test_events_survive_restart(client, token, scripted) -> None:
@@ -392,12 +279,15 @@ scripted = ScriptedModel(metadata={'lc_versions': {'langchain-core': '1.9.8', 'l
         project = await _project(client, token)
         run_id = (await client.post("/api/workflows/runs", json={"project_id": project, "workflow_id": wf}, headers={"Authorization": f"Bearer {token}"})).json()["id"]
         before = await _stream(client, f"/api/workflows/runs/{run_id}/events", {"Authorization": f"Bearer {token}"})
+        diag = {"before": before, "buffer": [(e.type, e.seq) for e in bus._buffers.get(run_id, [])],
+                "run": (await client.get(f"/api/workflows/runs/{run_id}", headers={"Authorization": f"Bearer {token}"})).json()}
         bus.clear()
         assert bus.buffered_seqs(run_id) == set()
     
         after_restart = await _stream(client, f"/api/workflows/runs/{run_id}/events", {"Authorization": f"Bearer {token}"})
->       assert after_restart == before
-E       AssertionError: assert [('run_starte...'completed'})] == [('run_starte...', ...}), ...]
+>       assert after_restart == before, {"diag": diag, "after": after_restart}
+E       AssertionError: {'diag': {'before': [('run_started', {'run_id': 1, 'type': 'run_started', 'seq': 1, 'workflow_id': 1, ...}), ('retrieval', {'run_id': 1, 'type': 'retrieval', 'seq': 2, 'hits': [], ...}), ('node_started', {'run_id': 1, 'type': 'node_started', 'seq': 3, 'node': 'n0', ...}), ('turn', {'run_id': 1, 'type': 'turn', 'seq': 4, 'role': 'pm', ...}), ('node_started', {'run_id': 1, 'type': 'node_started', 'seq': 5, 'node': 'n1', ...}), ('turn', {'run_id': 1, 'type': 'turn', 'seq': 6, 'role': 'dev', ...}), ...], 'buffer': [('run_started', 1), ('retrieval', 2), ('node_started', 3), ('turn', 4), ('node_started', 5), ('turn', 6), ...], 'run': {'id': 1, 'project_id': 1, 'workflow_id': 1, 'workflow_version_id': 1, ...}}, 'after': [('run_started', {'run_id': 1, 'type': 'run_started', 'seq': 1, 'workflow_id': 1, ...}), ('retrieval', {'run_id': 1, 'type': 'retrieval', 'seq': 2, 'hits': [], ...}), ('run_finished', {'run_id': 1, 'type': 'run_finished', 'seq': 7, 'status': 'completed'})]}
+E       assert [('run_starte...'completed'})] == [('run_starte...', ...}), ...]
 E         
 E         At index 2 diff: ('run_finished', {'run_id': 1, 'type': 'run_finished', 'seq': 7, 'status': 'completed'}) != ('node_started', {'run_id': 1, 'type': 'node_started', 'seq': 3, 'node': 'n0', 'node_type': 'role', 'role': 'pm', 'display_name': 'pm'})
 E         Right contains 4 more items, first extra item: ('turn', {'run_id': 1, 'type': 'turn', 'seq': 4, 'role': 'pm', ...})
@@ -482,11 +372,11 @@ E                   },
 E               ),
 E           ]
 
-backend/tests/test_stream.py:213: AssertionError
+backend/tests/test_stream.py:215: AssertionError
 _________________ test_resume_after_restart_continues_sequence _________________
 
-client = <httpx.AsyncClient object at 0x7ff39bf20710>
-token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiaWF0IjoxNzk4NTQwNDU0LCJleHAiOjE3OTkxNDUyNTR9.D5_V3AFhpNEMQBiCFf8R9hrhgoA-mnLnaipGvbgCgP8'
+client = <httpx.AsyncClient object at 0x7f3a0a1d9310>
+token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiaWF0IjoxNzk4NTUxOTcyLCJleHAiOjE3OTkxNTY3NzJ9.bbec9fcUazU0UPKW5GV0vHZ6g5TNYgmE7fAKn_U3n20'
 scripted = ScriptedModel(metadata={'lc_versions': {'langchain-core': '1.9.8', 'langchain': '1.7.1'}}, replies={'dev': '初版完成', 'reviewer': '评审通过'}, calls=2, prompts=['dev|你是dev', 'dev|你是dev'])
 
     async def test_resume_after_restart_continues_sequence(client, token, scripted) -> None:
@@ -508,11 +398,11 @@ E
 E         - completed
 E         + interrupted
 
-backend/tests/test_stream.py:234: AssertionError
+backend/tests/test_stream.py:236: AssertionError
 _______________________ test_human_interrupt_and_resume ________________________
 
-client = <httpx.AsyncClient object at 0x7ff3a00ebc80>
-token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiaWF0IjoxNzk4NTQwNDU1LCJleHAiOjE3OTkxNDUyNTV9.XRPqjMRWHuBRMainQjO8dCd-BV8wDdKDbBFzYuk8LyE'
+client = <httpx.AsyncClient object at 0x7f3a0a169730>
+token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiaWF0IjoxNzk4NTUxOTczLCJleHAiOjE3OTkxNTY3NzN9._eosUuqOBPJAA3nm_REuplJl68iOxuW63b6EFOAp3Bg'
 scripted = ScriptedModel(metadata={'lc_versions': {'langchain-core': '1.9.8', 'langchain': '1.7.1'}}, replies={'dev': '初版完成', 'reviewer': '评审通过'}, calls=2, prompts=['dev|你是dev', 'dev|你是dev'])
 
     async def test_human_interrupt_and_resume(client, token, scripted):
@@ -565,7 +455,7 @@ tests/test_rag.py::test_embed_skips_model_for_empty_input
     def test_embed_skips_model_for_empty_input() -> None:
 
 tests/test_rag.py::test_store_scope_is_per_project
-  tests/test_rag.py:140: PytestWarning: The test <Function test_store_scope_is_per_project> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+  tests/test_rag.py:141: PytestWarning: The test <Function test_store_scope_is_per_project> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
     def test_store_scope_is_per_project(fake_embedder) -> None:
 
 tests/test_workflow.py::test_invalid_definition_is_rejected
@@ -647,12 +537,15 @@ tests/test_workspace.py::test_rejection_message_is_model_friendly
 tests/test_workspace.py::test_workspace_rejects_bad_zip
 tests/test_workspace.py::test_workspace_file_roundtrip
 tests/test_workspace.py::test_run_command_endpoint
-  /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/routing.py:410: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+  /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/routing.py:411: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
     return await dependant.call(**values)
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 =========================== short test summary info ============================
-FAILED backend/tests/test_rag.py::test_run_injects_rag_context - RuntimeError: coroutine raised StopIteration
+FAILED backend/tests/test_rag.py::test_run_injects_rag_context - AssertionError: {'first': {'id': 1, 'project_id': 1, 'workflow_id': 1, 'workflow_version_id': 1, ...}, 'second': {'id': 2, 'project_id': 1, 'workflow_id': 1, 'workflow_version_id': 1, ...}, 'prompts': ['pm|历史：
+  请回复。', 'dev|你是dev', 'pm|历史：
+  请回复。', 'dev|你是dev']}
+assert None is not None
 FAILED backend/tests/test_stream.py::test_stream_run_pushes_progress - AssertionError: assert 'running' == 'completed'
   
   - completed
@@ -661,7 +554,8 @@ FAILED backend/tests/test_stream.py::test_interrupted_run_keeps_stream_open_unti
   
   - interrupted
   + running
-FAILED backend/tests/test_stream.py::test_events_survive_restart - AssertionError: assert [('run_starte...'completed'})] == [('run_starte...', ...}), ...]
+FAILED backend/tests/test_stream.py::test_events_survive_restart - AssertionError: {'diag': {'before': [('run_started', {'run_id': 1, 'type': 'run_started', 'seq': 1, 'workflow_id': 1, ...}), ('retrieval', {'run_id': 1, 'type': 'retrieval', 'seq': 2, 'hits': [], ...}), ('node_started', {'run_id': 1, 'type': 'node_started', 'seq': 3, 'node': 'n0', ...}), ('turn', {'run_id': 1, 'type': 'turn', 'seq': 4, 'role': 'pm', ...}), ('node_started', {'run_id': 1, 'type': 'node_started', 'seq': 5, 'node': 'n1', ...}), ('turn', {'run_id': 1, 'type': 'turn', 'seq': 6, 'role': 'dev', ...}), ...], 'buffer': [('run_started', 1), ('retrieval', 2), ('node_started', 3), ('turn', 4), ('node_started', 5), ('turn', 6), ...], 'run': {'id': 1, 'project_id': 1, 'workflow_id': 1, 'workflow_version_id': 1, ...}}, 'after': [('run_started', {'run_id': 1, 'type': 'run_started', 'seq': 1, 'workflow_id': 1, ...}), ('retrieval', {'run_id': 1, 'type': 'retrieval', 'seq': 2, 'hits': [], ...}), ('run_finished', {'run_id': 1, 'type': 'run_finished', 'seq': 7, 'status': 'completed'})]}
+assert [('run_starte...'completed'})] == [('run_starte...', ...}), ...]
   
   At index 2 diff: ('run_finished', {'run_id': 1, 'type': 'run_finished', 'seq': 7, 'status': 'completed'}) != ('node_started', {'run_id': 1, 'type': 'node_started', 'seq': 3, 'node': 'n0', 'node_type': 'role', 'role': 'pm', 'display_name': 'pm'})
   Right contains 4 more items, first extra item: ('turn', {'run_id': 1, 'type': 'turn', 'seq': 4, 'role': 'pm', ...})
@@ -753,4 +647,4 @@ FAILED backend/tests/test_workflow.py::test_human_interrupt_and_resume - Asserti
   
   - completed
   + interrupted
-================== 6 failed, 83 passed, 27 warnings in 3.59s ===================
+================== 6 failed, 83 passed, 27 warnings in 3.65s ===================
