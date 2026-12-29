@@ -32,7 +32,9 @@ def isolated_data_dir(tmp_path, monkeypatch) -> None:
 @pytest.fixture
 async def session(monkeypatch) -> AsyncIterator[AsyncSession]:
     """每个测试新建一个干净的数据库并建好全部表，测试之间互不影响。"""
-    url = TEST_DATABASE_URL or "sqlite+aiosqlite:///:memory:"
+    # 用文件数据库而不是内存数据库：内存库只能共用一个连接，后台运行、事件写入各自开会话时会互相干扰
+    # （Linux 上表现为事件落库和运行结果被回滚）；文件库和实际部署一致。
+    url = TEST_DATABASE_URL or f"sqlite+aiosqlite:///{(tmp_path / 'test.db').as_posix()}"
     # 每个测试都是全新数据库，运行 ID 从 1 重新开始，事件总线也要清空，避免重放上一个测试的事件。
     bus.clear()
     # create_all 仅用于测试；生产的表结构由 Alembic 迁移管理。
