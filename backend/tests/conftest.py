@@ -1,6 +1,8 @@
 """pytest 公共夹具：数据库会话、HTTP 客户端和已登录令牌。"""
 
+import asyncio
 import os
+import sys
 import uuid
 from collections.abc import AsyncIterator
 
@@ -19,6 +21,25 @@ from app.services import workflow_service
 
 # 设置 TEST_DATABASE_URL 可让同一套测试跑在其他数据库上（CI 用它跑 PostgreSQL）。
 TEST_DATABASE_URL = os.environ.get("TEST_DATABASE_URL")
+if sys.platform == "win32" and (TEST_DATABASE_URL or "").startswith("postgresql"):
+    # psycopg 的异步驱动在 Windows 上需要选择器事件循环；pytest 默认用的是 Proactor。
+    asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+
+# Windows + PostgreSQL 时只能用选择器事件循环（见上），而它在 Windows 上不支持启动子进程，
+# 所以 run_cmd 相关的三个用例在本地这种组合下跳过；它们不涉及数据库，CI（Linux）和本地 SQLite 下照常运行。
+WINDOWS_PG_SUBPROCESS_TESTS = {
+    "tests/test_workspace.py::test_run_cmd_truncates_output",
+    "tests/test_workspace.py::test_run_cmd_runs_in_workspace",
+    "tests/test_workspace.py::test_run_command_endpoint",
+}
+
+
+def pytest_collection_modifyitems(config, items) -> None:
+    if sys.platform == "win32" and (TEST_DATABASE_URL or "").startswith("postgresql"):
+        skip = pytest.mark.skip(reason="Windows 上以 PostgreSQL 跑测试需要选择器事件循环，它不支持子进程")
+        for item in items:
+            if item.nodeid.replace("\\", "/") in WINDOWS_PG_SUBPROCESS_TESTS:
+                item.add_marker(skip)
 
 
 @pytest.fixture(autouse=True)
