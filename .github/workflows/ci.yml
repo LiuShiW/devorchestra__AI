@@ -52,7 +52,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          python -m pytest backend/tests -q -rf --tb=short 2>&1 | tee pytest-${{ matrix.name }}.log
+          python -m pytest backend/tests -q -rf --tb=long -s -o log_cli=true -o log_cli_level=INFO 2>&1 | tee pytest-${{ matrix.name }}.log
           exit ${PIPESTATUS[0]}
       # 不论测试成败都把日志提交到 ci-report-<数据库> 分支（两个任务各用一个分支，互不覆盖）。
       - name: Publish log

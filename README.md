@@ -72,6 +72,34 @@ docker compose up --build
 
 启动后访问 http://localhost:8080 。首次运行某个角色时会在后端容器内下载向量模型，需要等待片刻；项目工作区和模型缓存保存在 `backend-data` 卷里，数据库保存在 `pgdata` 卷里。不带模型密钥也能启动和浏览，只是实际运行角色会失败。
 
+## 使用流程
+
+1. 注册并登录后创建项目，在项目描述里写清需求（角色提示词中可用 `{{project.requirement}}` 引用）。
+2. 创建角色：填写名称、提示词，按需选择工具（`list_files` / `read_file` / `write_file` / `run_cmd`）和交接对象。先用「试运行」检查效果，「预览」模式不调用模型，只显示变量替换后的提示词。
+3. 编排工作流并保存：每次保存生成一个新版本，历史版本可回看。
+4. 在工作台选择工作流发起运行，实时查看时间线；遇到人工介入节点时填写内容继续运行。
+
+## 目录结构
+
+```text
+backend/   FastAPI 服务：app/api（接口）、app/models（数据模型）、app/services（业务逻辑）、
+           app/agents（角色与工具）、app/graph（工作流编译与循环保护）、app/rag（长记忆检索）、
+           alembic（数据库迁移）、tests
+frontend/  React 单页应用：src/pages 下每个页面对应一个文件，src/api.ts 封装全部接口
+```
+
+## 配置项
+
+配置优先级：环境变量 > `backend/.env` 文件 > 默认值。
+
+| 变量 | 说明 | 默认值 |
+|---|---|---|
+| `DATABASE_URL` | 数据库连接，SQLite 或 PostgreSQL | `sqlite+aiosqlite:///./data/app.db` |
+| `SECRET_KEY` | 登录令牌签名密钥，部署时务必更换 | 内置开发值 |
+| `LLM_API_KEY`、`LLM_BASE_URL`、`LLM_MODEL` | OpenAI 兼容接口的密钥、地址和模型名；密钥为空时无法调用模型 | 空、空、`gpt-4o-mini` |
+| `DATA_DIR` | 数据目录：SQLite 文件、项目工作区、向量模型缓存 | `./data` |
+| `CORS_ORIGINS` | 允许跨域访问的前端地址 | `http://localhost:5173` |
+
 ## 测试
 
 ```bash
