@@ -71,18 +71,19 @@ export default function RunPage({ initialWorkflowId }: { initialWorkflowId: numb
   const closeRef = useRef<() => void>(() => {});
   const bottomRef = useRef<HTMLDivElement>(null);
 
-  const loadRuns = () => api.listRuns().then(setRuns).catch(setError);
+  const loadRuns = (projectId: number) => api.listRuns(projectId).then(setRuns).catch(setError);
 
   useEffect(() => {
     api.listProjects().then((p) => {
       setProjects(p);
-      setProjectId((current) => current || String(p[0]?.id ?? ""));
+      const first = Number(p[0]?.id ?? 0);
+      setProjectId((current) => current || String(first));
+      loadRuns(first);
     });
     api.listWorkflows().then((w) => {
       setWorkflows(w);
       setWorkflowId((current) => current || String(w[0]?.id ?? ""));
     });
-    loadRuns();
     return () => closeRef.current();
   }, []);
 
@@ -115,7 +116,7 @@ export default function RunPage({ initialWorkflowId }: { initialWorkflowId: numb
         if (event.type === "run_finished" || event.type === "run_failed") {
           setStatus("finished");
           close();
-          loadRuns();
+          loadRuns(Number(projectId));
         }
       },
       () => {
@@ -132,7 +133,7 @@ export default function RunPage({ initialWorkflowId }: { initialWorkflowId: numb
     try {
       const run = await api.startRun({ project_id: Number(projectId), workflow_id: Number(workflowId), version: version ? Number(version) : undefined, input: input || undefined });
       listen(run.id);
-      loadRuns();
+      loadRuns(Number(projectId));
     } catch (e) {
       setError(e);
     } finally {

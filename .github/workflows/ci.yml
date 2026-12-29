@@ -22,7 +22,9 @@ jobs:
             test_database_url: ""
           - name: postgresql
             test_database_url: "postgresql+psycopg://postgres:postgres@localhost:5432/devorchestra_test"
-    name: backend (${{ matrix.name }})
+   name: backend (${{ matrix.name }})
+    # 某个用例卡住时不让任务挂到平台默认的 6 小时：到时强制结束，日志仍会发布。
+    timeout-minutes: 20
     services:
       # 启动一个带 pgvector 扩展的 PostgreSQL 容器供测试连接。
       postgres:
@@ -52,7 +54,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          python -m pytest backend/tests -q -rf --tb=long -s -o log_cli=true -o log_cli_level=INFO 2>&1 | tee pytest-${{ matrix.name }}.log
+          python -m pytest backend/tests -q -rf --tb=long -s -o log_cli=true -o log_cli_level=INFO --timeout=60 --timeout-method=thread 2>&1 | tee pytest-${{ matrix.name }}.log
           exit ${PIPESTATUS[0]}
       # 不论测试成败都把日志提交到 ci-report-<数据库> 分支（两个任务各用一个分支，互不覆盖）。
       - name: Publish log

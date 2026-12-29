@@ -8,10 +8,14 @@ export default function Knowledge() {
 
   // 项目记忆来自已完成运行的对话；这里列出它们，方便确认哪些内容会参与检索。
   useEffect(() => {
-    api
-      .listRuns()
-      .then((list) => setRuns(list.filter((r) => r.status === "completed")))
-      .catch(setError);
+    let cancelled = false;
+    api.listProjects().then(async (projects) => {
+      const lists = await Promise.all(projects.map((p) => api.listRuns(p.id)));
+      if (!cancelled) setRuns(lists.flat().filter((r) => r.status === "completed"));
+    }).catch((e) => !cancelled && setError(e));
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   return (

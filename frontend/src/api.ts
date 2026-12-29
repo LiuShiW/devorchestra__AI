@@ -198,7 +198,7 @@ export const api = {
   listVersions: (id: number) => request<WorkflowVersion[]>("GET", `/workflows/${id}/versions`),
   saveVersion: (id: number, definition: WorkflowDefinition) =>
     request<WorkflowVersion>("POST", `/workflows/${id}/versions`, { definition }),
-  listRuns: () => request<Run[]>("GET", "/workflows/runs"),
+  listRuns: (projectId: number) => request<Run[]>("GET", `/workflows/runs?project_id=${projectId}`),
   getRun: (id: number) => request<Run>("GET", `/workflows/runs/${id}`),
   startRun: (body: { project_id: number; workflow_id: number; version?: number; input?: string }) =>
     request<Run>("POST", "/workflows/runs", { ...body, stream: true }),
