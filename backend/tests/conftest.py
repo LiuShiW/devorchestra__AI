@@ -1,6 +1,7 @@
 """pytest 公共夹具：数据库会话、HTTP 客户端和已登录令牌。"""
 
 import os
+import tempfile
 from collections.abc import AsyncIterator
 
 import pytest
@@ -8,12 +9,24 @@ from httpx import ASGITransport, AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.core.db import create_db_engine, get_session
+from app.core.config import Settings, get_settings
 from app.main import app
 from app.models.base import Base
 
 # 设置 TEST_DATABASE_URL 可让同一套测试跑在其他数据库上（CI 用它跑 PostgreSQL）。
 TEST_DATABASE_URL = os.environ.get("TEST_DATABASE_URL")
 
+
+@pytest.fixture(autouse=True)
+def isolated_data_dir(tmp_path, monkeypatch) -> None:
+    """每个测试把 DATA_DIR 指到临时目录，避免工作区文件在测试之间残留。"""
+    original = Settings.model_fields["DATA_DIR"].default
+    Settings.model_fields["DATA_DIR"].default = str(tmp_path / "data")
+    monkeypatch.setenv("DATA_DIR", str(tmp_path / "data"))
+    get_settings.cache_clear()
+    yield
+    Settings.model_fields["DATA_DIR"].default = original
+    get_settings.cache_clear()
 
 @pytest.fixture
 async def session() -> AsyncIterator[AsyncSession]:

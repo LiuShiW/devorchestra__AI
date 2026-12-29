@@ -70,7 +70,7 @@ async def test_invalid_input_is_rejected(client: AsyncClient, token: str):
     bad_name = await client.post("/api/roles", json={"name": "评审员", "display_name": "x"}, headers=headers)
     assert bad_name.status_code == 422
     bad_tool = await client.post(
-        "/api/roles", json={"name": "dev", "display_name": "x", "tools": ["run_cmd"]}, headers=headers
+        "/api/roles", json={"name": "dev", "display_name": "x", "tools": ["delete_everything"]}, headers=headers
     )
     assert bad_tool.status_code == 400
 
@@ -88,4 +88,4 @@ async def test_tools_endpoint(client: AsyncClient, token: str):
     """工具清单接口返回可用工具。"""
     response = await client.get("/api/roles/tools", headers=auth(token))
     assert response.status_code == 200
-    assert set(response.json()) == {"list_files", "read_file", "write_file"}
+    assert set(response.json()) == {"list_files", "read_file", "write_file", "run_cmd"}

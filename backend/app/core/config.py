@@ -36,6 +36,13 @@ class Settings(BaseSettings):
     # 数据目录：存放 SQLite 文件、试运行草稿区和项目工作区。
     DATA_DIR: str = "./data"
 
+    # 命令沙箱：整条命令按分隔符拆段后逐段做白名单校验，输出超过上限保留头尾。
+    CMD_TIMEOUT_SECONDS: int = 120
+    MAX_CMD_CHARS: int = 8000
+    # 单个压缩包及其解压后总大小的上限（字节），防止压缩炸弹撑爆磁盘。
+    MAX_ZIP_BYTES: int = 20 * 1024 * 1024
+    MAX_UNPACKED_BYTES: int = 100 * 1024 * 1024
+
     @property
     def is_sqlite(self) -> bool:
         """是否使用 SQLite；方言判断只允许出现在 core 层。"""

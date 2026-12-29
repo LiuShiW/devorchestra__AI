@@ -115,13 +115,53 @@ TOOL_CATALOG: dict[str, str] = {
     "list_files": "列出工作区文件",
     "read_file": "读取文件",
     "write_file": "写入文件",
+    "run_cmd": "在工作区内执行白名单命令",
 }
-"""可用工具清单。执行命令（run_cmd）将在工作区沙箱一步中加入。"""
+"""可用工具清单。"""
+
+
+class _CmdArgs(BaseModel):
+    """run_cmd 的参数。"""
+
+    command: str = Field(description="要执行的命令，例如 pytest -q")
 
 
 def bind_tools(names: list[str], root: Path) -> list[BaseTool]:
     """按名称把工具绑定到工作区；遇到未知工具名抛出 ValueError。"""
-    available = _make_tools(root)
+    from app.services.sandbox import CommandRejected, run_cmd
+
+    async def _run(command: str) -> str:
+        """执行命令；被拒绝时把拒绝原因作为输出返回，不抛异常。"""
+        try:
+            result = await run_cmd(command, root)
+        except CommandRejected as exc:
+            return str(exc)
+        return result.output
+
+    available = {
+        "list_files": StructuredTool.from_function(
+            lambda path=".": _list_files(root, path),
+            name="list_files",
+            description="列出工作区指定目录下的文件和子目录。",
+        ),
+        "read_file": StructuredTool.from_function(
+            lambda path: _read_file(root, path),
+            name="read_file",
+            description="读取工作区内一个文本文件的内容。",
+        ),
+        "write_file": StructuredTool.from_function(
+            lambda path, content: _write_file(root, path, content),
+            name="write_file",
+            description="把文本内容写入工作区内的文件，父目录不存在时自动创建。",
+            args_schema=_WriteArgs,
+        ),
+        "run_cmd": StructuredTool.from_function(
+            _run,
+            name="run_cmd",
+            description="在工作区内执行一条白名单命令（如 pytest、npm test），返回命令输出。",
+            args_schema=_CmdArgs,
+        ),
+    }
     unknown = [n for n in names if n not in available]
     if unknown:
         raise ValueError(f"未知工具：{', '.join(unknown)}")
