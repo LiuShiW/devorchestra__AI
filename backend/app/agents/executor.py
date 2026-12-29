@@ -10,7 +10,7 @@ from pathlib import Path
 
 from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
-from langgraph.prebuilt import create_react_agent
+from langchain.agents import create_agent
 
 from app.agents.prompt import render
 from app.agents.tools import bind_tools, truncate
@@ -67,7 +67,8 @@ class RoleExecutor:
     ) -> RunResult:
         """运行角色并把输入交给它，返回最终回复和工具调用记录。"""
         system_prompt, _ = self.system_prompt()
-        agent = create_react_agent(model, self.tools(), prompt=system_prompt)
+        # create_agent 是官方推荐的 ReAct Agent 入口，取代已废弃的 langgraph.prebuilt.create_react_agent。
+        agent = create_agent(model, self.tools(), system_prompt=system_prompt)
         # 每轮包含一次模型调用和一次工具执行，因此递归上限约为轮数的两倍。
         config = {"recursion_limit": max_steps * 2 + 2}
         steps: list[Step] = []
