@@ -27,6 +27,15 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7
     CORS_ORIGINS: list[str] = ["http://localhost:5173"]
 
+    # 大模型配置（OpenAI 兼容接口）。LLM_API_KEY 为空表示尚未配置模型。
+    LLM_API_KEY: str = ""
+    LLM_BASE_URL: str = ""
+    LLM_MODEL: str = "gpt-4o-mini"
+    LLM_TEMPERATURE: float = 0.3
+    LLM_TIMEOUT_SECONDS: float = 60.0
+    # 数据目录：存放 SQLite 文件、试运行草稿区和项目工作区。
+    DATA_DIR: str = "./data"
+
     @property
     def is_sqlite(self) -> bool:
         """是否使用 SQLite；方言判断只允许出现在 core 层。"""

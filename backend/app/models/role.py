@@ -1,6 +1,6 @@
 """角色表：用户自定义的 AI 角色，数量不限。"""
 
-from sqlalchemy import Boolean, Float, ForeignKey, JSON, String, Text
+from sqlalchemy import Boolean, Float, ForeignKey, JSON, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.models.base import Base, TimestampMixin
@@ -15,11 +15,14 @@ class Role(TimestampMixin, Base):
     """
 
     __tablename__ = "roles"
+    # 同一用户下角色名不能重复；角色名用于工作流中的交接目标引用。
+    __table_args__ = (UniqueConstraint("user_id", "name", name="uq_roles_user_id_name"),)
 
     id: Mapped[int] = mapped_column(primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
     name: Mapped[str] = mapped_column(String(50), nullable=False)
     display_name: Mapped[str] = mapped_column(String(100), nullable=False)
+    description: Mapped[str] = mapped_column(Text, default="", nullable=False)
     # 提示词里可使用 {{project.requirement}}、{{context.rag}} 等变量，运行时替换。
     prompt: Mapped[str] = mapped_column(Text, default="", nullable=False)
     # model 为空表示使用系统默认模型。
