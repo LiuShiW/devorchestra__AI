@@ -17,6 +17,7 @@ dependencies = [
   "langgraph>=1.0",
   "langchain-core>=1.0",
   "langchain-openai>=1.0",
+  "fastembed>=0.10",
 ]
 
 [project.optional-dependencies]

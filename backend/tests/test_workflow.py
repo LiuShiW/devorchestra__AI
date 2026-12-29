@@ -19,6 +19,8 @@ class ScriptedModel(SimpleChatModel):
 
     replies: dict[str, str]
     calls: int = 0
+    # 每次调用收到的系统提示词，供测试检查变量替换结果。
+    prompts: list = []
 
     @property
     def _llm_type(self) -> str:
@@ -36,6 +38,7 @@ class ScriptedModel(SimpleChatModel):
     def _generate(self, messages, stop=None, run_manager=None, **kwargs) -> ChatResult:
         """根据系统提示词里的角色标记选择回复。"""
         system = messages[0].content if messages else ""
+        self.prompts.append(system)
         key = system.split("|")[0]
         self.calls += 1
         return ChatResult(generations=[ChatGeneration(message=AIMessage(content=self.replies.get(key, "")))])

@@ -120,14 +120,14 @@ async def test_reconnect_skips_delivered_events(client, token, scripted) -> None
 
     # 先读完整个流，记下第一条事件的编号。
     first = await _stream(client, f"/api/workflows/runs/{run_id}/events?token={token}")
-    assert [k for k, _ in first] == ["run_started", "node_started", "turn", "run_finished"], first
+    assert [k for k, _ in first] == ["run_started", "retrieval", "node_started", "turn", "run_finished"], first
     # 从第二条开始重放：第一条不再出现。
     rest = await _stream(
         client,
         f"/api/workflows/runs/{run_id}/events?token={token}",
         {"Last-Event-ID": str(first[0][1]["seq"])},
     )
-    assert [k for k, _ in rest] == ["node_started", "turn", "run_finished"]
+    assert [k for k, _ in rest] == ["retrieval", "node_started", "turn", "run_finished"]
     assert rest[0][1]["seq"] == first[1][1]["seq"]
 
 
@@ -155,16 +155,16 @@ async def test_interrupted_run_keeps_stream_open_until_resume(client, token, scr
     # 暂停后事件流里有 run_interrupted，但流不会因此结束：没有后续事件时只会等下一次事件（这里用超时证明它还在等）。
     await asyncio.sleep(0.1)
     paused = [e.type for e in bus._buffers[run_id]]
-    assert paused == ["run_started", "node_started", "turn", "run_interrupted"]
+    assert paused == ["run_started", "retrieval", "node_started", "turn", "run_interrupted"]
     assert (await client.get(f"/api/workflows/runs/{run_id}", headers={"Authorization": f"Bearer {token}"})).json()["status"] == "interrupted"
     stream = event_stream(run_id, bus.subscribe(run_id), heartbeat=0.01)
     frames = []
-    for _ in range(4):
+    for _ in range(5):
         chunk = await asyncio.wait_for(stream.__anext__(), 1)
         if not chunk.startswith(":"):
             frames.append(_parse_sse(chunk.splitlines()))
-    assert [f[0][0] for f in frames] == ["run_started", "node_started", "turn", "run_interrupted"]
-    # 这 4 条发完后只剩保活，不会再有事件。
+    assert [f[0][0] for f in frames] == ["run_started", "retrieval", "node_started", "turn", "run_interrupted"]
+    # 这 5 条发完后只剩保活，不会再有事件。
     assert (await asyncio.wait_for(stream.__anext__(), 1)).startswith(":")
 
     resumed = await client.post(
@@ -211,11 +211,11 @@ async def test_events_survive_restart(client, token, scripted) -> None:
 
     after_restart = await _stream(client, f"/api/workflows/runs/{run_id}/events", {"Authorization": f"Bearer {token}"})
     assert after_restart == before
-    assert [k for k, _ in after_restart] == ["run_started", "node_started", "turn", "node_started", "turn", "run_finished"]
+    assert [k for k, _ in after_restart] == ["run_started", "retrieval", "node_started", "turn", "node_started", "turn", "run_finished"]
 
     # 编号续传同样基于数据库里的事件。
     tail = await _stream(client, f"/api/workflows/runs/{run_id}/events", {"Authorization": f"Bearer {token}", "Last-Event-ID": "3"})
-    assert [d["seq"] for _, d in tail] == [4, 5, 6]
+    assert [d["seq"] for _, d in tail] == [4, 5, 6, 7]
 
 
 async def test_resume_after_restart_continues_sequence(client, token, scripted) -> None:

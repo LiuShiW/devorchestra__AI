@@ -16,6 +16,7 @@
 |---|---|
 | 后端 | Python 3.12、FastAPI、SQLAlchemy 2、Alembic、JWT |
 | 编排 | LangGraph |
+| 检索 | fastembed（`BAAI/bge-small-zh-v1.5`） |
 | 前端 | React 18、TypeScript、Vite、Tailwind CSS |
 | 数据库 | SQLite（默认），可切换 PostgreSQL |
 
@@ -44,6 +45,10 @@ curl -N -H "Authorization: Bearer <token>" http://localhost:8000/api/workflows/r
 事件按顺序推送：`run_started` → `node_started`（节点开始）→ `tool_call` / `tool_result`（工具调用）→ `turn`（角色发言）→ `branch`（条件分支走向）→ `run_finished` 或 `run_failed`。每条事件带递增的 `seq`，断线后带上请求头 `Last-Event-ID` 重连即可从断点续传。运行进入人工介入时推送 `run_interrupted`，此时流保持打开；调用续跑接口（同样可传 `"stream": true`）后会继续推送后续事件。
 
 事件记录保存在数据库中（`run_events` 表），断线重连、服务重启后都能完整重放；进程内存中另外保留最近 1000 条用于快速推送。
+
+### 长记忆检索
+
+每次运行节点时，系统会把该项目下已完成运行的对话整理成项目记忆，再按本次运行的需求检索出最相关的内容，和需求一起交给角色。3000 字以内的短记忆整段保留，超过的长记忆切片后用 `BAAI/bge-small-zh-v1.5`（fastembed，首次使用时自动下载到数据目录）做向量检索，取最相关的 5 段。索引按用户和项目隔离；检索出错时长记忆退化为截断保留，运行照常进行，事件流里会多一条 `retrieval` 事件，其中的 `degraded` 为 `true`。
 
 ## 测试
 

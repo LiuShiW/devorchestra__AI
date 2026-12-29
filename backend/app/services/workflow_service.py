@@ -16,6 +16,7 @@ from app.core.events import bus
 from app.core.llm import create_chat_model
 from app.graph.checkpoint_store import build_checkpointer
 from app.graph.compiler import WorkflowDefinitionError, compile_workflow, initial_state
+from app.rag.retrieval import build_context
 from app.models.project import Project
 from app.models.role import Role
 from app.models.run import Run, RunEvent
@@ -147,6 +148,20 @@ async def _execute(session, run: Run, wf_version: WorkflowVersion, project: Proj
     await _flush_events(pending)
 
 
+async def _project_memory(session: AsyncSession, project: Project) -> dict[str, str]:
+    """本项目以前运行留下的对话记录，每次运行一份，作为检索的来源。"""
+    runs = await session.scalars(
+        select(Run).where(Run.project_id == project.id, Run.status == "completed").order_by(Run.id)
+    )
+    memory = {}
+    for previous in runs:
+        turns = (previous.result or {}).get("turns") or []
+        text = "\n".join(f"{turn.get('role')}：{turn.get('content', '')}" for turn in turns if turn.get("role") != "user")
+        if text.strip():
+            memory[f"run-{previous.id}"] = text
+    return memory
+
+
 async def _persist_event(run_id: int, event) -> None:
     """把一条事件写入数据库；写入失败只记日志，不影响运行本身。"""
     try:
@@ -173,8 +188,15 @@ async def _execute_inner(session, run: Run, wf_version: WorkflowVersion, project
     workspace.mkdir(parents=True, exist_ok=True)
     variables = {
         "project": {"name": project.name, "description": project.description},
-        "context": {"rag": ""},
     }
+    # 角色执行前先检索：从本项目以前各次运行的记录里找出与本次输入最相关的内容放进 {{context.rag}}。
+    retrieval = build_context(
+        user_id,
+        project.id,
+        await _project_memory(session, project),
+        text or project.description or "",
+    )
+    variables["context"] = {"rag": retrieval["text"]}
     graph = compile_workflow(
         definition,
         roles,
@@ -192,6 +214,7 @@ async def _execute_inner(session, run: Run, wf_version: WorkflowVersion, project
     if last_seq and not bus.buffered_seqs(run.id):
         bus.set_next_seq(run.id, last_seq + 1)
     emit("run_started", workflow_id=run.workflow_id, project_id=run.project_id, resumed=resume)
+    emit("retrieval", hits=retrieval["hits"], degraded=retrieval["degraded"])
     if resume:
         result = await graph.ainvoke(Command(resume=text), config)
     else:
