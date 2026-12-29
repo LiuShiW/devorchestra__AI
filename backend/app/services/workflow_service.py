@@ -6,7 +6,7 @@ from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from langgraph.types import Command
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
@@ -18,7 +18,7 @@ from app.graph.checkpoint_store import build_checkpointer
 from app.graph.compiler import WorkflowDefinitionError, compile_workflow, initial_state
 from app.models.project import Project
 from app.models.role import Role
-from app.models.run import Run
+from app.models.run import Run, RunEvent
 from app.models.workflow import Workflow, WorkflowVersion
 
 logger = logging.getLogger(__name__)
@@ -118,23 +118,49 @@ async def _execute(session, run: Run, wf_version: WorkflowVersion, project: Proj
 
     先落盘再发事件：每一步状态变化都先提交到数据库，再推送给订阅者。
     """
+    pending: set[asyncio.Task] = set()
+
     def emit(event_type: str, **data) -> None:
-        bus.publish(run.id, event_type, **data)
+        # 先写库再推送：写入放在单独的会话里异步进行，不阻塞运行，结束时统一等待完成。
+        event = bus.publish(run.id, event_type, **data)
+        task = asyncio.create_task(_persist_event(run.id, event))
+        pending.add(task)
+        task.add_done_callback(pending.discard)
 
     try:
         await _execute_inner(session, run, wf_version, project, user_id, text, resume, emit)
     except Exception as exc:
-        run.status = "failed"
-        run.finished_at = datetime.now(timezone.utc)
-        run.result = {"turns": (run.result or {}).get("turns", []), "error": str(exc)}
-        await session.commit()
-        emit("run_failed", error=str(exc))
+        try:
+            run.status = "failed"
+            run.finished_at = datetime.now(timezone.utc)
+            run.result = {"turns": (run.result or {}).get("turns", []), "error": str(exc)}
+            await session.commit()
+            emit("run_failed", error=str(exc))
+        finally:
+            await _flush_events(pending)
         raise
     interrupted = (run.result or {}).get("pending_prompt")
     if run.status == "interrupted":
         emit("run_interrupted", prompt=interrupted)
     else:
         emit("run_finished", status=run.status)
+    await _flush_events(pending)
+
+
+async def _persist_event(run_id: int, event) -> None:
+    """把一条事件写入数据库；写入失败只记日志，不影响运行本身。"""
+    try:
+        async with background_session_factory()() as session:
+            session.add(RunEvent(run_id=run_id, seq=event.seq, type=event.type, data=dict(event.data)))
+            await session.commit()
+    except Exception:
+        logger.exception("事件写入失败：run_id=%s seq=%s", run_id, event.seq)
+
+
+async def _flush_events(pending: set[asyncio.Task]) -> None:
+    """等待尚未完成的事件写入。"""
+    if pending:
+        await asyncio.gather(*pending, return_exceptions=True)
 
 
 async def _execute_inner(session, run: Run, wf_version: WorkflowVersion, project: Project, user_id: int, text: str | None, resume: bool, emit) -> None:
@@ -161,6 +187,10 @@ async def _execute_inner(session, run: Run, wf_version: WorkflowVersion, project
     config = {"configurable": {"thread_id": run.thread_id}, "recursion_limit": 200}
     run.status = "running"
     await session.commit()
+    # 服务重启后内存里没有这次运行的事件，编号要接着数据库里最后一条往下排。
+    last_seq = await session.scalar(select(func.max(RunEvent.seq)).where(RunEvent.run_id == run.id))
+    if last_seq and not bus.buffered_seqs(run.id):
+        bus.set_next_seq(run.id, last_seq + 1)
     emit("run_started", workflow_id=run.workflow_id, project_id=run.project_id, resumed=resume)
     if resume:
         result = await graph.ainvoke(Command(resume=text), config)

@@ -2,6 +2,7 @@
 
 from fastapi import APIRouter, Depends, Header
 from fastapi.responses import StreamingResponse
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.workflows import _get_run
@@ -9,7 +10,8 @@ from app.core.config import get_settings
 from app.core.db import get_session
 from app.core.events import bus, event_stream
 from app.core.security import get_current_user_flexible
-from app.models.run import Run
+from app.core.events import RunEvent as Event
+from app.models.run import Run, RunEvent
 from app.models.user import User
 
 router = APIRouter()
@@ -31,7 +33,8 @@ async def stream_run_events(
     断线重连时带 ``Last-Event-ID``，只补发这之后的事件。
     """
     run = await _get_run(run_id, user, session)
-    queue = bus.subscribe(run_id, after=last_event_id or 0)
+    after = last_event_id or 0
+    queue = bus.subscribe(run_id, after=after, prefill=await _missing_from_db(run_id, after, session))
     await _announce_current_state(run)
     heartbeat = get_settings().SSE_HEARTBEAT_SECONDS
     return StreamingResponse(
@@ -43,14 +46,23 @@ async def stream_run_events(
 
 
 async def _announce_current_state(run: Run) -> None:
-    """进程重启后事件记录会丢失；按数据库里的运行状态补一条当前状态，避免客户端一直等待。"""
-    if bus.has_event(run.id, "run_started"):
+    """运行没有任何事件记录时（旧版本产生的运行），按状态补一条当前状态，避免客户端一直等待。"""
+    if bus.buffered_seqs(run.id):
         return
     if run.status == "interrupted":
         prompt = (run.result or {}).get("pending_prompt")
         bus.publish(run.id, "run_interrupted", prompt=prompt)
     elif run.status in FINISHED_STATUSES:
         bus.publish(run.id, "run_finished", status=run.status)
+
+
+async def _missing_from_db(run_id: int, after: int, session: AsyncSession) -> list[Event]:
+    """从数据库取出内存里已不保留的事件（超出上限被丢弃，或服务重启过）。"""
+    rows = await session.scalars(
+        select(RunEvent).where(RunEvent.run_id == run_id, RunEvent.seq > after).order_by(RunEvent.seq)
+    )
+    kept = bus.buffered_seqs(run_id)
+    return [Event(seq=row.seq, type=row.type, data=row.data) for row in rows if row.seq not in kept]
 
 
 async def _until_client_disconnects(run_id: int, queue, heartbeat: float):

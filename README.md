@@ -43,7 +43,7 @@ curl -N -H "Authorization: Bearer <token>" http://localhost:8000/api/workflows/r
 
 事件按顺序推送：`run_started` → `node_started`（节点开始）→ `tool_call` / `tool_result`（工具调用）→ `turn`（角色发言）→ `branch`（条件分支走向）→ `run_finished` 或 `run_failed`。每条事件带递增的 `seq`，断线后带上请求头 `Last-Event-ID` 重连即可从断点续传。运行进入人工介入时推送 `run_interrupted`，此时流保持打开；调用续跑接口（同样可传 `"stream": true`）后会继续推送后续事件。
 
-事件记录保存在进程内存中（每次运行最多保留 1000 条），服务重启后通过运行状态补发当前状态。
+事件记录保存在数据库中（`run_events` 表），断线重连、服务重启后都能完整重放；进程内存中另外保留最近 1000 条用于快速推送。
 
 ## 测试
 

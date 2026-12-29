@@ -198,6 +198,46 @@ async def test_stream_requires_owner(client, token, scripted) -> None:
     assert missing.status_code == 404
 
 
+async def test_events_survive_restart(client, token, scripted) -> None:
+    """事件写入了数据库：清空内存（模拟服务重启）后仍能完整重放，并能按编号续传。"""
+    scripted.replies = {"pm": "需求澄清", "dev": "开发完成"}
+    pm, dev = await _role(client, token, "pm"), await _role(client, token, "dev")
+    wf = (await client.post("/api/workflows", json={"name": "流程", "definition": await _definition(pm, dev)}, headers={"Authorization": f"Bearer {token}"})).json()["id"]
+    project = await _project(client, token)
+    run_id = (await client.post("/api/workflows/runs", json={"project_id": project, "workflow_id": wf}, headers={"Authorization": f"Bearer {token}"})).json()["id"]
+    before = await _stream(client, f"/api/workflows/runs/{run_id}/events", {"Authorization": f"Bearer {token}"})
+    bus.clear()
+    assert bus.buffered_seqs(run_id) == set()
+
+    after_restart = await _stream(client, f"/api/workflows/runs/{run_id}/events", {"Authorization": f"Bearer {token}"})
+    assert after_restart == before
+    assert [k for k, _ in after_restart] == ["run_started", "node_started", "turn", "node_started", "turn", "run_finished"]
+
+    # 编号续传同样基于数据库里的事件。
+    tail = await _stream(client, f"/api/workflows/runs/{run_id}/events", {"Authorization": f"Bearer {token}", "Last-Event-ID": "3"})
+    assert [d["seq"] for _, d in tail] == [4, 5, 6]
+
+
+async def test_resume_after_restart_continues_sequence(client, token, scripted) -> None:
+    """重启后续跑：新事件编号接着数据库里最后一条往下排，不与旧事件重复。"""
+    scripted.replies = {"dev": "初版完成", "reviewer": "评审通过"}
+    dev, reviewer = await _role(client, token, "dev"), await _role(client, token, "reviewer")
+    definition = {"start": "d", "nodes": [
+        {"id": "d", "type": "role", "role_id": dev, "next": "h"},
+        {"id": "h", "type": "human", "prompt": "是否继续？", "next": "r"},
+        {"id": "r", "type": "role", "role_id": reviewer}]}
+    wf = (await client.post("/api/workflows", json={"name": "流程", "definition": definition}, headers={"Authorization": f"Bearer {token}"})).json()["id"]
+    project = await _project(client, token)
+    run_id = (await client.post("/api/workflows/runs", json={"project_id": project, "workflow_id": wf}, headers={"Authorization": f"Bearer {token}"})).json()["id"]
+    bus.clear()
+    resumed = await client.post(f"/api/workflows/runs/{run_id}/resume", json={"input": "继续"}, headers={"Authorization": f"Bearer {token}"})
+    assert resumed.json()["status"] == "completed"
+    events = await _stream(client, f"/api/workflows/runs/{run_id}/events", {"Authorization": f"Bearer {token}"})
+    seqs = [d["seq"] for _, d in events]
+    assert seqs == sorted(seqs) and len(set(seqs)) == len(seqs) == len(events)
+    assert seqs[0] == 1
+
+
 async def test_heartbeat_and_slow_subscriber() -> None:
     """空闲时发送保活注释行；消费者太慢时被断开而不是拖慢发布方。"""
     from app.core.events import event_stream
