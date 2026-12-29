@@ -208,7 +208,7 @@ request = <SubRequest 'token' for <Coroutine test_me_requires_valid_token>>
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:956: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5433b345f0>}
+args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f8af2728ce0>}
 
     @functools.wraps(fixture_function)
     def _async_fixture_wrapper(
@@ -226,9 +226,9 @@ args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5433b345f0>}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:462: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.runners.Runner object at 0x7f5433facdd0>
-coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f5433fa24d0>
-context = <_contextvars.Context object at 0x7f5434c94200>
+self = <asyncio.runners.Runner object at 0x7f8af4ba0c50>
+coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f8af4b925c0>
+context = <_contextvars.Context object at 0x7f8af5cf1b40>
 
     def run(self, coro, *, context=None):
         """Run a coroutine inside the embedded event loop."""
@@ -320,7 +320,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:458: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <httpx.AsyncClient object at 0x7f5433b345f0>
+client = <httpx.AsyncClient object at 0x7f8af2728ce0>
 
     @pytest.fixture
     async def token(client: AsyncClient) -> str:
@@ -399,7 +399,7 @@ request = <SubRequest 'token' for <Coroutine test_project_crud>>
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:956: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5430cf59d0>}
+args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f8af171e4b0>}
 
     @functools.wraps(fixture_function)
     def _async_fixture_wrapper(
@@ -417,9 +417,9 @@ args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5430cf59d0>}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:462: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.runners.Runner object at 0x7f543147d700>
-coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f5430ac34c0>
-context = <_contextvars.Context object at 0x7f542bc6cf80>
+self = <asyncio.runners.Runner object at 0x7f8af27f6180>
+coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f8af19efe20>
+context = <_contextvars.Context object at 0x7f8af0c65c40>
 
     def run(self, coro, *, context=None):
         """Run a coroutine inside the embedded event loop."""
@@ -511,7 +511,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:458: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <httpx.AsyncClient object at 0x7f5430cf59d0>
+client = <httpx.AsyncClient object at 0x7f8af171e4b0>
 
     @pytest.fixture
     async def token(client: AsyncClient) -> str:
@@ -588,7 +588,7 @@ request = <SubRequest 'token' for <Coroutine test_project_is_invisible_to_other_
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:956: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5430cd3590>}
+args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f8af1b86d80>}
 
     @functools.wraps(fixture_function)
     def _async_fixture_wrapper(
@@ -606,9 +606,9 @@ args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5430cd3590>}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:462: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.runners.Runner object at 0x7f5430cd2390>
-coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f5430ac09a0>
-context = <_contextvars.Context object at 0x7f54316698c0>
+self = <asyncio.runners.Runner object at 0x7f8af171fb90>
+coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f8af19ec5e0>
+context = <_contextvars.Context object at 0x7f8af2597a00>
 
     def run(self, coro, *, context=None):
         """Run a coroutine inside the embedded event loop."""
@@ -700,7 +700,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:458: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <httpx.AsyncClient object at 0x7f5430cd3590>
+client = <httpx.AsyncClient object at 0x7f8af1b86d80>
 
     @pytest.fixture
     async def token(client: AsyncClient) -> str:
@@ -777,7 +777,7 @@ request = <SubRequest 'token' for <Coroutine test_run_injects_rag_context>>
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:956: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f54314c97c0>}
+args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f8af1b71f40>}
 
     @functools.wraps(fixture_function)
     def _async_fixture_wrapper(
@@ -795,9 +795,9 @@ args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f54314c97c0>}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:462: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.runners.Runner object at 0x7f54314caea0>
-coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f54314be5c0>
-context = <_contextvars.Context object at 0x7f543166a640>
+self = <asyncio.runners.Runner object at 0x7f8af1bc98b0>
+coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f8af1bde4d0>
+context = <_contextvars.Context object at 0x7f8af26e5100>
 
     def run(self, coro, *, context=None):
         """Run a coroutine inside the embedded event loop."""
@@ -889,7 +889,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:458: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <httpx.AsyncClient object at 0x7f54314c97c0>
+client = <httpx.AsyncClient object at 0x7f8af1b71f40>
 
     @pytest.fixture
     async def token(client: AsyncClient) -> str:
@@ -966,7 +966,7 @@ request = <SubRequest 'token' for <Coroutine test_role_crud>>
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:956: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f543140fce0>}
+args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f8af1b87650>}
 
     @functools.wraps(fixture_function)
     def _async_fixture_wrapper(
@@ -984,9 +984,9 @@ args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f543140fce0>}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:462: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.runners.Runner object at 0x7f5430cf4c20>
-coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f5430ac0310>
-context = <_contextvars.Context object at 0x7f5430149740>
+self = <asyncio.runners.Runner object at 0x7f8af1bccb90>
+coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f8af19ec400>
+context = <_contextvars.Context object at 0x7f8af2392cc0>
 
     def run(self, coro, *, context=None):
         """Run a coroutine inside the embedded event loop."""
@@ -1078,7 +1078,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:458: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <httpx.AsyncClient object at 0x7f543140fce0>
+client = <httpx.AsyncClient object at 0x7f8af1b87650>
 
     @pytest.fixture
     async def token(client: AsyncClient) -> str:
@@ -1155,7 +1155,7 @@ request = <SubRequest 'token' for <Coroutine test_duplicate_name_returns_409>>
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:956: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5430cd99a0>}
+args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f8af179c860>}
 
     @functools.wraps(fixture_function)
     def _async_fixture_wrapper(
@@ -1173,9 +1173,9 @@ args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5430cd99a0>}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:462: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.runners.Runner object at 0x7f543140ebd0>
-coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f54314bec50>
-context = <_contextvars.Context object at 0x7f54315ea180>
+self = <asyncio.runners.Runner object at 0x7f8af1bcb5f0>
+coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f8af1bdf3d0>
+context = <_contextvars.Context object at 0x7f8af25017c0>
 
     def run(self, coro, *, context=None):
         """Run a coroutine inside the embedded event loop."""
@@ -1267,7 +1267,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:458: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <httpx.AsyncClient object at 0x7f5430cd99a0>
+client = <httpx.AsyncClient object at 0x7f8af179c860>
 
     @pytest.fixture
     async def token(client: AsyncClient) -> str:
@@ -1344,7 +1344,7 @@ request = <SubRequest 'token' for <Coroutine test_roles_are_isolated_between_use
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:956: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5430c71c40>}
+args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f8af179df70>}
 
     @functools.wraps(fixture_function)
     def _async_fixture_wrapper(
@@ -1362,9 +1362,9 @@ args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5430c71c40>}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:462: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.runners.Runner object at 0x7f5430c73410>
-coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f54314bd7b0>
-context = <_contextvars.Context object at 0x7f54314ac100>
+self = <asyncio.runners.Runner object at 0x7f8af1b84da0>
+coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f8af1bdfd30>
+context = <_contextvars.Context object at 0x7f8af230d180>
 
     def run(self, coro, *, context=None):
         """Run a coroutine inside the embedded event loop."""
@@ -1405,7 +1405,7 @@ context = <_contextvars.Context object at 0x7f54314ac100>
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <_UnixSelectorEventLoop running=False closed=False debug=False>
-future = <Task finished name='Task-189' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
+future = <Task finished name='Task-187' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
 
     def run_until_complete(self, future):
         """Run until the Future is done.
@@ -1456,7 +1456,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:458: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <httpx.AsyncClient object at 0x7f5430c71c40>
+client = <httpx.AsyncClient object at 0x7f8af179df70>
 
     @pytest.fixture
     async def token(client: AsyncClient) -> str:
@@ -1533,7 +1533,7 @@ request = <SubRequest 'token' for <Coroutine test_invalid_input_is_rejected>>
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:956: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5430cda870>}
+args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f8af178aae0>}
 
     @functools.wraps(fixture_function)
     def _async_fixture_wrapper(
@@ -1551,9 +1551,9 @@ args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5430cda870>}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:462: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.runners.Runner object at 0x7f5430c705c0>
-coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f54314be3e0>
-context = <_contextvars.Context object at 0x7f542bd9ee00>
+self = <asyncio.runners.Runner object at 0x7f8af178a3f0>
+coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f8af1bdff10>
+context = <_contextvars.Context object at 0x7f8af0dd7fc0>
 
     def run(self, coro, *, context=None):
         """Run a coroutine inside the embedded event loop."""
@@ -1645,7 +1645,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:458: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <httpx.AsyncClient object at 0x7f5430cda870>
+client = <httpx.AsyncClient object at 0x7f8af178aae0>
 
     @pytest.fixture
     async def token(client: AsyncClient) -> str:
@@ -1722,7 +1722,7 @@ request = <SubRequest 'token' for <Coroutine test_templates_endpoint>>
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:956: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5430c5cb00>}
+args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f8af17618e0>}
 
     @functools.wraps(fixture_function)
     def _async_fixture_wrapper(
@@ -1740,9 +1740,9 @@ args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5430c5cb00>}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:462: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.runners.Runner object at 0x7f5430c72330>
-coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f54314be6b0>
-context = <_contextvars.Context object at 0x7f5430149740>
+self = <asyncio.runners.Runner object at 0x7f8af178b1a0>
+coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f8af1711030>
+context = <_contextvars.Context object at 0x7f8af5cce6c0>
 
     def run(self, coro, *, context=None):
         """Run a coroutine inside the embedded event loop."""
@@ -1783,7 +1783,7 @@ context = <_contextvars.Context object at 0x7f5430149740>
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <_UnixSelectorEventLoop running=False closed=False debug=False>
-future = <Task finished name='Task-209' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
+future = <Task finished name='Task-207' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
 
     def run_until_complete(self, future):
         """Run until the Future is done.
@@ -1834,7 +1834,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:458: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <httpx.AsyncClient object at 0x7f5430c5cb00>
+client = <httpx.AsyncClient object at 0x7f8af17618e0>
 
     @pytest.fixture
     async def token(client: AsyncClient) -> str:
@@ -1911,7 +1911,7 @@ request = <SubRequest 'token' for <Coroutine test_tools_endpoint>>
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:956: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5430c72420>}
+args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f8af178ae40>}
 
     @functools.wraps(fixture_function)
     def _async_fixture_wrapper(
@@ -1929,9 +1929,9 @@ args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5430c72420>}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:462: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.runners.Runner object at 0x7f5430cda2d0>
-coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f54314be7a0>
-context = <_contextvars.Context object at 0x7f542bc32440>
+self = <asyncio.runners.Runner object at 0x7f8af1761b80>
+coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f8af1bddf30>
+context = <_contextvars.Context object at 0x7f8af17d0500>
 
     def run(self, coro, *, context=None):
         """Run a coroutine inside the embedded event loop."""
@@ -1972,7 +1972,7 @@ context = <_contextvars.Context object at 0x7f542bc32440>
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <_UnixSelectorEventLoop running=False closed=False debug=False>
-future = <Task finished name='Task-218' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
+future = <Task finished name='Task-216' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
 
     def run_until_complete(self, future):
         """Run until the Future is done.
@@ -2023,7 +2023,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:458: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <httpx.AsyncClient object at 0x7f5430c72420>
+client = <httpx.AsyncClient object at 0x7f8af178ae40>
 
     @pytest.fixture
     async def token(client: AsyncClient) -> str:
@@ -2100,7 +2100,7 @@ request = <SubRequest 'token' for <Coroutine test_stream_run_pushes_progress>>
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:956: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5430c89fd0>}
+args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f8af1744980>}
 
     @functools.wraps(fixture_function)
     def _async_fixture_wrapper(
@@ -2118,9 +2118,9 @@ args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5430c89fd0>}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:462: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.runners.Runner object at 0x7f5430c88740>
-coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f54314bf5b0>
-context = <_contextvars.Context object at 0x7f543144f640>
+self = <asyncio.runners.Runner object at 0x7f8af1b85670>
+coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f8af1bdf5b0>
+context = <_contextvars.Context object at 0x7f8af230d180>
 
     def run(self, coro, *, context=None):
         """Run a coroutine inside the embedded event loop."""
@@ -2161,7 +2161,7 @@ context = <_contextvars.Context object at 0x7f543144f640>
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <_UnixSelectorEventLoop running=False closed=False debug=False>
-future = <Task finished name='Task-235' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
+future = <Task finished name='Task-233' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
 
     def run_until_complete(self, future):
         """Run until the Future is done.
@@ -2212,7 +2212,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:458: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <httpx.AsyncClient object at 0x7f5430c89fd0>
+client = <httpx.AsyncClient object at 0x7f8af1744980>
 
     @pytest.fixture
     async def token(client: AsyncClient) -> str:
@@ -2289,7 +2289,7 @@ request = <SubRequest 'token' for <Coroutine test_reconnect_skips_delivered_even
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:956: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5430c88380>}
+args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f8af17454c0>}
 
     @functools.wraps(fixture_function)
     def _async_fixture_wrapper(
@@ -2307,9 +2307,9 @@ args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5430c88380>}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:462: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.runners.Runner object at 0x7f5430c5f830>
-coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f54314bf790>
-context = <_contextvars.Context object at 0x7f5430762c40>
+self = <asyncio.runners.Runner object at 0x7f8af1762a50>
+coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f8af1bdfb50>
+context = <_contextvars.Context object at 0x7f8af26e5fc0>
 
     def run(self, coro, *, context=None):
         """Run a coroutine inside the embedded event loop."""
@@ -2350,7 +2350,7 @@ context = <_contextvars.Context object at 0x7f5430762c40>
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <_UnixSelectorEventLoop running=False closed=False debug=False>
-future = <Task finished name='Task-244' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
+future = <Task finished name='Task-242' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
 
     def run_until_complete(self, future):
         """Run until the Future is done.
@@ -2401,7 +2401,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:458: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <httpx.AsyncClient object at 0x7f5430c88380>
+client = <httpx.AsyncClient object at 0x7f8af17454c0>
 
     @pytest.fixture
     async def token(client: AsyncClient) -> str:
@@ -2478,7 +2478,7 @@ request = <SubRequest 'token' for <Coroutine test_interrupted_run_keeps_stream_o
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:956: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f543082ea20>}
+args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f8af1730b30>}
 
     @functools.wraps(fixture_function)
     def _async_fixture_wrapper(
@@ -2496,9 +2496,9 @@ args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f543082ea20>}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:462: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.runners.Runner object at 0x7f543082f080>
-coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f5430c09990>
-context = <_contextvars.Context object at 0x7f5430753f80>
+self = <asyncio.runners.Runner object at 0x7f8af17452e0>
+coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f8af1bdd5d0>
+context = <_contextvars.Context object at 0x7f8af2597a00>
 
     def run(self, coro, *, context=None):
         """Run a coroutine inside the embedded event loop."""
@@ -2539,7 +2539,7 @@ context = <_contextvars.Context object at 0x7f5430753f80>
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <_UnixSelectorEventLoop running=False closed=False debug=False>
-future = <Task finished name='Task-255' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
+future = <Task finished name='Task-251' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
 
     def run_until_complete(self, future):
         """Run until the Future is done.
@@ -2590,7 +2590,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:458: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <httpx.AsyncClient object at 0x7f543082ea20>
+client = <httpx.AsyncClient object at 0x7f8af1730b30>
 
     @pytest.fixture
     async def token(client: AsyncClient) -> str:
@@ -2667,7 +2667,7 @@ request = <SubRequest 'token' for <Coroutine test_stream_requires_owner>>
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:956: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f54308a59d0>}
+args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f8af1b73f50>}
 
     @functools.wraps(fixture_function)
     def _async_fixture_wrapper(
@@ -2685,9 +2685,9 @@ args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f54308a59d0>}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:462: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.runners.Runner object at 0x7f543082f290>
-coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f5430c09c60>
-context = <_contextvars.Context object at 0x7f54315ea180>
+self = <asyncio.runners.Runner object at 0x7f8af179e960>
+coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f8af19eeb60>
+context = <_contextvars.Context object at 0x7f8af1544480>
 
     def run(self, coro, *, context=None):
         """Run a coroutine inside the embedded event loop."""
@@ -2728,7 +2728,7 @@ context = <_contextvars.Context object at 0x7f54315ea180>
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <_UnixSelectorEventLoop running=False closed=False debug=False>
-future = <Task finished name='Task-264' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
+future = <Task finished name='Task-260' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
 
     def run_until_complete(self, future):
         """Run until the Future is done.
@@ -2779,7 +2779,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:458: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <httpx.AsyncClient object at 0x7f54308a59d0>
+client = <httpx.AsyncClient object at 0x7f8af1b73f50>
 
     @pytest.fixture
     async def token(client: AsyncClient) -> str:
@@ -2856,7 +2856,7 @@ request = <SubRequest 'token' for <Coroutine test_events_survive_restart>>
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:956: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f54314c9be0>}
+args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f8af1bcf8c0>}
 
     @functools.wraps(fixture_function)
     def _async_fixture_wrapper(
@@ -2874,9 +2874,9 @@ args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f54314c9be0>}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:462: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.runners.Runner object at 0x7f54314c9df0>
-coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f5430a9b1f0>
-context = <_contextvars.Context object at 0x7f543075ac40>
+self = <asyncio.runners.Runner object at 0x7f8af179ec60>
+coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f8af19ecf40>
+context = <_contextvars.Context object at 0x7f8af1544180>
 
     def run(self, coro, *, context=None):
         """Run a coroutine inside the embedded event loop."""
@@ -2917,7 +2917,7 @@ context = <_contextvars.Context object at 0x7f543075ac40>
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <_UnixSelectorEventLoop running=False closed=False debug=False>
-future = <Task finished name='Task-273' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
+future = <Task finished name='Task-269' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
 
     def run_until_complete(self, future):
         """Run until the Future is done.
@@ -2968,7 +2968,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:458: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <httpx.AsyncClient object at 0x7f54314c9be0>
+client = <httpx.AsyncClient object at 0x7f8af1bcf8c0>
 
     @pytest.fixture
     async def token(client: AsyncClient) -> str:
@@ -3045,7 +3045,7 @@ request = <SubRequest 'token' for <Coroutine test_resume_after_restart_continues
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:956: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f543147d9d0>}
+args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f8af1b4e030>}
 
     @functools.wraps(fixture_function)
     def _async_fixture_wrapper(
@@ -3063,9 +3063,9 @@ args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f543147d9d0>}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:462: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.runners.Runner object at 0x7f54314c9f10>
-coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f5430a9ac50>
-context = <_contextvars.Context object at 0x7f543075afc0>
+self = <asyncio.runners.Runner object at 0x7f8af1bce9c0>
+coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f8af19ee110>
+context = <_contextvars.Context object at 0x7f8af0c0e300>
 
     def run(self, coro, *, context=None):
         """Run a coroutine inside the embedded event loop."""
@@ -3106,7 +3106,7 @@ context = <_contextvars.Context object at 0x7f543075afc0>
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <_UnixSelectorEventLoop running=False closed=False debug=False>
-future = <Task finished name='Task-282' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
+future = <Task finished name='Task-278' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
 
     def run_until_complete(self, future):
         """Run until the Future is done.
@@ -3157,7 +3157,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:458: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <httpx.AsyncClient object at 0x7f543147d9d0>
+client = <httpx.AsyncClient object at 0x7f8af1b4e030>
 
     @pytest.fixture
     async def token(client: AsyncClient) -> str:
@@ -3234,7 +3234,7 @@ request = <SubRequest 'token' for <Coroutine test_try_run_preview>>
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:956: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f54314c8590>}
+args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f8af1b72d80>}
 
     @functools.wraps(fixture_function)
     def _async_fixture_wrapper(
@@ -3252,9 +3252,9 @@ args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f54314c8590>}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:462: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.runners.Runner object at 0x7f5431471700>
-coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f5430a99990>
-context = <_contextvars.Context object at 0x7f5430c85e00>
+self = <asyncio.runners.Runner object at 0x7f8af1b4ffe0>
+coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f8af19ee890>
+context = <_contextvars.Context object at 0x7f8af26cee00>
 
     def run(self, coro, *, context=None):
         """Run a coroutine inside the embedded event loop."""
@@ -3295,7 +3295,7 @@ context = <_contextvars.Context object at 0x7f5430c85e00>
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <_UnixSelectorEventLoop running=False closed=False debug=False>
-future = <Task finished name='Task-294' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
+future = <Task finished name='Task-290' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
 
     def run_until_complete(self, future):
         """Run until the Future is done.
@@ -3346,7 +3346,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:458: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <httpx.AsyncClient object at 0x7f54314c8590>
+client = <httpx.AsyncClient object at 0x7f8af1b72d80>
 
     @pytest.fixture
     async def token(client: AsyncClient) -> str:
@@ -3423,7 +3423,7 @@ request = <SubRequest 'token' for <Coroutine test_try_run_without_key_returns_40
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:956: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5430ade540>}
+args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f8af1b9bb60>}
 
     @functools.wraps(fixture_function)
     def _async_fixture_wrapper(
@@ -3441,9 +3441,9 @@ args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5430ade540>}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:462: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.runners.Runner object at 0x7f5430ade660>
-coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f5430a9a020>
-context = <_contextvars.Context object at 0x7f5433b7d700>
+self = <asyncio.runners.Runner object at 0x7f8af1b99910>
+coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f8af19ef2e0>
+context = <_contextvars.Context object at 0x7f8af0c28480>
 
     def run(self, coro, *, context=None):
         """Run a coroutine inside the embedded event loop."""
@@ -3484,7 +3484,7 @@ context = <_contextvars.Context object at 0x7f5433b7d700>
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <_UnixSelectorEventLoop running=False closed=False debug=False>
-future = <Task finished name='Task-305' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
+future = <Task finished name='Task-301' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
 
     def run_until_complete(self, future):
         """Run until the Future is done.
@@ -3535,7 +3535,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:458: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <httpx.AsyncClient object at 0x7f5430ade540>
+client = <httpx.AsyncClient object at 0x7f8af1b9bb60>
 
     @pytest.fixture
     async def token(client: AsyncClient) -> str:
@@ -3612,7 +3612,7 @@ request = <SubRequest 'token' for <Coroutine test_try_run_records_tool_steps>>
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:956: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f543147cd70>}
+args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f8af19e8a70>}
 
     @functools.wraps(fixture_function)
     def _async_fixture_wrapper(
@@ -3630,9 +3630,9 @@ args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f543147cd70>}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:462: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.runners.Runner object at 0x7f5430add160>
-coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f5430a984f0>
-context = <_contextvars.Context object at 0x7f543095cf40>
+self = <asyncio.runners.Runner object at 0x7f8af1b98ef0>
+coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f8af19ec7c0>
+context = <_contextvars.Context object at 0x7f8af65ba980>
 
     def run(self, coro, *, context=None):
         """Run a coroutine inside the embedded event loop."""
@@ -3673,7 +3673,7 @@ context = <_contextvars.Context object at 0x7f543095cf40>
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <_UnixSelectorEventLoop running=False closed=False debug=False>
-future = <Task finished name='Task-314' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
+future = <Task finished name='Task-310' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
 
     def run_until_complete(self, future):
         """Run until the Future is done.
@@ -3724,7 +3724,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:458: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <httpx.AsyncClient object at 0x7f543147cd70>
+client = <httpx.AsyncClient object at 0x7f8af19e8a70>
 
     @pytest.fixture
     async def token(client: AsyncClient) -> str:
@@ -3801,7 +3801,7 @@ request = <SubRequest 'token' for <Coroutine test_try_run_rejects_other_users_pr
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:956: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f543174f020>}
+args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f8af19ea180>}
 
     @functools.wraps(fixture_function)
     def _async_fixture_wrapper(
@@ -3819,9 +3819,9 @@ args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f543174f020>}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:462: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.runners.Runner object at 0x7f5430ae17c0>
-coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f5430a98130>
-context = <_contextvars.Context object at 0x7f5433ba8040>
+self = <asyncio.runners.Runner object at 0x7f8af1b98c20>
+coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f8af19ed030>
+context = <_contextvars.Context object at 0x7f8af1544480>
 
     def run(self, coro, *, context=None):
         """Run a coroutine inside the embedded event loop."""
@@ -3862,7 +3862,7 @@ context = <_contextvars.Context object at 0x7f5433ba8040>
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <_UnixSelectorEventLoop running=False closed=False debug=False>
-future = <Task finished name='Task-325' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
+future = <Task finished name='Task-319' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
 
     def run_until_complete(self, future):
         """Run until the Future is done.
@@ -3913,7 +3913,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:458: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <httpx.AsyncClient object at 0x7f543174f020>
+client = <httpx.AsyncClient object at 0x7f8af19ea180>
 
     @pytest.fixture
     async def token(client: AsyncClient) -> str:
@@ -3990,7 +3990,7 @@ request = <SubRequest 'token' for <Coroutine test_workflow_crud_and_versions>>
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:956: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f543176a030>}
+args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f8af19b4e90>}
 
     @functools.wraps(fixture_function)
     def _async_fixture_wrapper(
@@ -4008,9 +4008,9 @@ args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f543176a030>}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:462: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.runners.Runner object at 0x7f5430ae32c0>
-coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f5430a9b6a0>
-context = <_contextvars.Context object at 0x7f543165e400>
+self = <asyncio.runners.Runner object at 0x7f8af19e9ee0>
+coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f8af19eea70>
+context = <_contextvars.Context object at 0x7f8af19c7140>
 
     def run(self, coro, *, context=None):
         """Run a coroutine inside the embedded event loop."""
@@ -4051,7 +4051,7 @@ context = <_contextvars.Context object at 0x7f543165e400>
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <_UnixSelectorEventLoop running=False closed=False debug=False>
-future = <Task finished name='Task-334' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
+future = <Task finished name='Task-328' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
 
     def run_until_complete(self, future):
         """Run until the Future is done.
@@ -4102,7 +4102,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:458: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <httpx.AsyncClient object at 0x7f543176a030>
+client = <httpx.AsyncClient object at 0x7f8af19b4e90>
 
     @pytest.fixture
     async def token(client: AsyncClient) -> str:
@@ -4179,7 +4179,7 @@ request = <SubRequest 'token' for <Coroutine test_invalid_definition_is_rejected
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:956: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5430ae28a0>}
+args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f8af2623230>}
 
     @functools.wraps(fixture_function)
     def _async_fixture_wrapper(
@@ -4197,9 +4197,9 @@ args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5430ae28a0>}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:462: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.runners.Runner object at 0x7f543174e8a0>
-coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f54313e0c70>
-context = <_contextvars.Context object at 0x7f5430669200>
+self = <asyncio.runners.Runner object at 0x7f8af19e96a0>
+coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f8af19ee5c0>
+context = <_contextvars.Context object at 0x7f8af26db7c0>
 
     def run(self, coro, *, context=None):
         """Run a coroutine inside the embedded event loop."""
@@ -4240,7 +4240,7 @@ context = <_contextvars.Context object at 0x7f5430669200>
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <_UnixSelectorEventLoop running=False closed=False debug=False>
-future = <Task finished name='Task-343' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
+future = <Task finished name='Task-337' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
 
     def run_until_complete(self, future):
         """Run until the Future is done.
@@ -4291,7 +4291,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:458: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <httpx.AsyncClient object at 0x7f5430ae28a0>
+client = <httpx.AsyncClient object at 0x7f8af2623230>
 
     @pytest.fixture
     async def token(client: AsyncClient) -> str:
@@ -4368,7 +4368,7 @@ request = <SubRequest 'token' for <Coroutine test_run_executes_chain>>
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:956: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f543176b980>}
+args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f8af2621e20>}
 
     @functools.wraps(fixture_function)
     def _async_fixture_wrapper(
@@ -4386,9 +4386,9 @@ args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f543176b980>}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:462: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.runners.Runner object at 0x7f543176bf50>
-coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f5430a98220>
-context = <_contextvars.Context object at 0x7f543095cf40>
+self = <asyncio.runners.Runner object at 0x7f8af19b5e80>
+coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f8af19eea70>
+context = <_contextvars.Context object at 0x7f8af1854f80>
 
     def run(self, coro, *, context=None):
         """Run a coroutine inside the embedded event loop."""
@@ -4429,7 +4429,7 @@ context = <_contextvars.Context object at 0x7f543095cf40>
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <_UnixSelectorEventLoop running=False closed=False debug=False>
-future = <Task finished name='Task-354' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
+future = <Task finished name='Task-346' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
 
     def run_until_complete(self, future):
         """Run until the Future is done.
@@ -4480,7 +4480,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:458: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <httpx.AsyncClient object at 0x7f543176b980>
+client = <httpx.AsyncClient object at 0x7f8af2621e20>
 
     @pytest.fixture
     async def token(client: AsyncClient) -> str:
@@ -4557,7 +4557,7 @@ request = <SubRequest 'token' for <Coroutine test_condition_and_round_limit>>
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:956: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5430ae01a0>}
+args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f8af262d700>}
 
     @functools.wraps(fixture_function)
     def _async_fixture_wrapper(
@@ -4575,9 +4575,9 @@ args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5430ae01a0>}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:462: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.runners.Runner object at 0x7f543176a7e0>
-coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f5430a987c0>
-context = <_contextvars.Context object at 0x7f5430c4c900>
+self = <asyncio.runners.Runner object at 0x7f8af19b59d0>
+coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f8af19724d0>
+context = <_contextvars.Context object at 0x7f8af195f340>
 
     def run(self, coro, *, context=None):
         """Run a coroutine inside the embedded event loop."""
@@ -4618,7 +4618,7 @@ context = <_contextvars.Context object at 0x7f5430c4c900>
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <_UnixSelectorEventLoop running=False closed=False debug=False>
-future = <Task finished name='Task-363' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
+future = <Task finished name='Task-355' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
 
     def run_until_complete(self, future):
         """Run until the Future is done.
@@ -4669,7 +4669,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:458: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <httpx.AsyncClient object at 0x7f5430ae01a0>
+client = <httpx.AsyncClient object at 0x7f8af262d700>
 
     @pytest.fixture
     async def token(client: AsyncClient) -> str:
@@ -4746,7 +4746,7 @@ request = <SubRequest 'token' for <Coroutine test_human_interrupt_and_resume>>
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:956: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5433bfb680>}
+args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f8af27f7fe0>}
 
     @functools.wraps(fixture_function)
     def _async_fixture_wrapper(
@@ -4764,9 +4764,9 @@ args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5433bfb680>}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:462: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.runners.Runner object at 0x7f5431734d70>
-coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f5430a9a7a0>
-context = <_contextvars.Context object at 0x7f5430c48a80>
+self = <asyncio.runners.Runner object at 0x7f8af262cf20>
+coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f8af1973970>
+context = <_contextvars.Context object at 0x7f8af0f4dec0>
 
     def run(self, coro, *, context=None):
         """Run a coroutine inside the embedded event loop."""
@@ -4807,7 +4807,7 @@ context = <_contextvars.Context object at 0x7f5430c48a80>
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <_UnixSelectorEventLoop running=False closed=False debug=False>
-future = <Task finished name='Task-374' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
+future = <Task finished name='Task-364' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
 
     def run_until_complete(self, future):
         """Run until the Future is done.
@@ -4858,7 +4858,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:458: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <httpx.AsyncClient object at 0x7f5433bfb680>
+client = <httpx.AsyncClient object at 0x7f8af27f7fe0>
 
     @pytest.fixture
     async def token(client: AsyncClient) -> str:
@@ -4935,7 +4935,7 @@ request = <SubRequest 'token' for <Coroutine test_loop_is_detected>>
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:956: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5433b37e90>}
+args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f8af262dfd0>}
 
     @functools.wraps(fixture_function)
     def _async_fixture_wrapper(
@@ -4953,9 +4953,9 @@ args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5433b37e90>}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:462: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.runners.Runner object at 0x7f5431768da0>
-coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f5430a98130>
-context = <_contextvars.Context object at 0x7f5430c4cd80>
+self = <asyncio.runners.Runner object at 0x7f8af2778b90>
+coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f8af19ed5d0>
+context = <_contextvars.Context object at 0x7f8af122a840>
 
     def run(self, coro, *, context=None):
         """Run a coroutine inside the embedded event loop."""
@@ -4996,7 +4996,7 @@ context = <_contextvars.Context object at 0x7f5430c4cd80>
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <_UnixSelectorEventLoop running=False closed=False debug=False>
-future = <Task finished name='Task-383' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
+future = <Task finished name='Task-373' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
 
     def run_until_complete(self, future):
         """Run until the Future is done.
@@ -5047,7 +5047,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:458: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <httpx.AsyncClient object at 0x7f5433b37e90>
+client = <httpx.AsyncClient object at 0x7f8af262dfd0>
 
     @pytest.fixture
     async def token(client: AsyncClient) -> str:
@@ -5124,7 +5124,7 @@ request = <SubRequest 'token' for <Coroutine test_parallel_branches>>
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:956: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5431737500>}
+args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f8af272bfb0>}
 
     @functools.wraps(fixture_function)
     def _async_fixture_wrapper(
@@ -5142,9 +5142,9 @@ args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5431737500>}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:462: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.runners.Runner object at 0x7f5433b374a0>
-coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f54313e0c70>
-context = <_contextvars.Context object at 0x7f5431004340>
+self = <asyncio.runners.Runner object at 0x7f8af2778da0>
+coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f8af1971e40>
+context = <_contextvars.Context object at 0x7f8af1854f80>
 
     def run(self, coro, *, context=None):
         """Run a coroutine inside the embedded event loop."""
@@ -5185,7 +5185,7 @@ context = <_contextvars.Context object at 0x7f5431004340>
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <_UnixSelectorEventLoop running=False closed=False debug=False>
-future = <Task finished name='Task-392' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
+future = <Task finished name='Task-382' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
 
     def run_until_complete(self, future):
         """Run until the Future is done.
@@ -5236,7 +5236,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:458: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <httpx.AsyncClient object at 0x7f5431737500>
+client = <httpx.AsyncClient object at 0x7f8af272bfb0>
 
     @pytest.fixture
     async def token(client: AsyncClient) -> str:
@@ -5313,7 +5313,7 @@ request = <SubRequest 'token' for <Coroutine test_workspace_zip_roundtrip>>
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:956: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f543082d0d0>}
+args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f8af2626f00>}
 
     @functools.wraps(fixture_function)
     def _async_fixture_wrapper(
@@ -5331,9 +5331,9 @@ args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f543082d0d0>}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:462: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.runners.Runner object at 0x7f5430cf7ce0>
-coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f5430a9ab60>
-context = <_contextvars.Context object at 0x7f5433b7ddc0>
+self = <asyncio.runners.Runner object at 0x7f8af2624e30>
+coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f8af1973f10>
+context = <_contextvars.Context object at 0x7f8af0d14280>
 
     def run(self, coro, *, context=None):
         """Run a coroutine inside the embedded event loop."""
@@ -5374,7 +5374,7 @@ context = <_contextvars.Context object at 0x7f5433b7ddc0>
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <_UnixSelectorEventLoop running=False closed=False debug=False>
-future = <Task finished name='Task-417' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
+future = <Task finished name='Task-405' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
 
     def run_until_complete(self, future):
         """Run until the Future is done.
@@ -5425,7 +5425,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:458: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <httpx.AsyncClient object at 0x7f543082d0d0>
+client = <httpx.AsyncClient object at 0x7f8af2626f00>
 
     @pytest.fixture
     async def token(client: AsyncClient) -> str:
@@ -5502,7 +5502,7 @@ request = <SubRequest 'token' for <Coroutine test_workspace_rejects_bad_zip>>
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:956: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5431735220>}
+args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f8af1761a00>}
 
     @functools.wraps(fixture_function)
     def _async_fixture_wrapper(
@@ -5520,9 +5520,9 @@ args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5431735220>}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:462: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.runners.Runner object at 0x7f5430cf74a0>
-coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f5433f4bf10>
-context = <_contextvars.Context object at 0x7f5430c85e00>
+self = <asyncio.runners.Runner object at 0x7f8af2624860>
+coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f8af19708b0>
+context = <_contextvars.Context object at 0x7f8af0b1d340>
 
     def run(self, coro, *, context=None):
         """Run a coroutine inside the embedded event loop."""
@@ -5563,7 +5563,7 @@ context = <_contextvars.Context object at 0x7f5430c85e00>
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <_UnixSelectorEventLoop running=False closed=False debug=False>
-future = <Task finished name='Task-426' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
+future = <Task finished name='Task-414' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
 
     def run_until_complete(self, future):
         """Run until the Future is done.
@@ -5614,7 +5614,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:458: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <httpx.AsyncClient object at 0x7f5431735220>
+client = <httpx.AsyncClient object at 0x7f8af1761a00>
 
     @pytest.fixture
     async def token(client: AsyncClient) -> str:
@@ -5691,7 +5691,7 @@ request = <SubRequest 'token' for <Coroutine test_workspace_file_roundtrip>>
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:956: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5430c8a450>}
+args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f8af1bc8ef0>}
 
     @functools.wraps(fixture_function)
     def _async_fixture_wrapper(
@@ -5709,9 +5709,9 @@ args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5430c8a450>}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:462: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.runners.Runner object at 0x7f5430cf5550>
-coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f5430a99990>
-context = <_contextvars.Context object at 0x7f5433ba8040>
+self = <asyncio.runners.Runner object at 0x7f8af2626540>
+coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f8af19732e0>
+context = <_contextvars.Context object at 0x7f8af1545440>
 
     def run(self, coro, *, context=None):
         """Run a coroutine inside the embedded event loop."""
@@ -5752,7 +5752,7 @@ context = <_contextvars.Context object at 0x7f5433ba8040>
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <_UnixSelectorEventLoop running=False closed=False debug=False>
-future = <Task finished name='Task-435' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
+future = <Task finished name='Task-423' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
 
     def run_until_complete(self, future):
         """Run until the Future is done.
@@ -5803,7 +5803,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:458: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <httpx.AsyncClient object at 0x7f5430c8a450>
+client = <httpx.AsyncClient object at 0x7f8af1bc8ef0>
 
     @pytest.fixture
     async def token(client: AsyncClient) -> str:
@@ -5880,7 +5880,7 @@ request = <SubRequest 'token' for <Coroutine test_workspace_requires_owner>>
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:956: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5430c5ed20>}
+args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f8af19d88f0>}
 
     @functools.wraps(fixture_function)
     def _async_fixture_wrapper(
@@ -5898,9 +5898,9 @@ args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f5430c5ed20>}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:462: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.runners.Runner object at 0x7f5430c8ba70>
-coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f5430a9aa70>
-context = <_contextvars.Context object at 0x7f5431520f00>
+self = <asyncio.runners.Runner object at 0x7f8af2624320>
+coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f8af19714e0>
+context = <_contextvars.Context object at 0x7f8af0d15900>
 
     def run(self, coro, *, context=None):
         """Run a coroutine inside the embedded event loop."""
@@ -5941,7 +5941,7 @@ context = <_contextvars.Context object at 0x7f5431520f00>
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <_UnixSelectorEventLoop running=False closed=False debug=False>
-future = <Task finished name='Task-444' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
+future = <Task finished name='Task-432' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
 
     def run_until_complete(self, future):
         """Run until the Future is done.
@@ -5992,7 +5992,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:458: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <httpx.AsyncClient object at 0x7f5430c5ed20>
+client = <httpx.AsyncClient object at 0x7f8af19d88f0>
 
     @pytest.fixture
     async def token(client: AsyncClient) -> str:
@@ -6069,7 +6069,7 @@ request = <SubRequest 'token' for <Coroutine test_run_command_endpoint>>
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:956: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f54314b4d10>}
+args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f8af19a00e0>}
 
     @functools.wraps(fixture_function)
     def _async_fixture_wrapper(
@@ -6087,9 +6087,9 @@ args = (), kwargs = {'client': <httpx.AsyncClient object at 0x7f54314b4d10>}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:462: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <asyncio.runners.Runner object at 0x7f5430c731a0>
-coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f5430a99a80>
-context = <_contextvars.Context object at 0x7f5433b7d1c0>
+self = <asyncio.runners.Runner object at 0x7f8af2627920>
+coro = <coroutine object _wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup at 0x7f8af19715d0>
+context = <_contextvars.Context object at 0x7f8af19c7140>
 
     def run(self, coro, *, context=None):
         """Run a coroutine inside the embedded event loop."""
@@ -6130,7 +6130,7 @@ context = <_contextvars.Context object at 0x7f5433b7d1c0>
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <_UnixSelectorEventLoop running=False closed=False debug=False>
-future = <Task finished name='Task-453' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
+future = <Task finished name='Task-441' coro=<_wrap_async_fixture.<locals>._async_fixture_wrapper.<locals>.setup() done, define...('{"detail":"Username already registered"}\nassert 409 == 201\n +  where 409 = <Response [409 Conflict]>.status_code')>
 
     def run_until_complete(self, future):
         """Run until the Future is done.
@@ -6181,7 +6181,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:458: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <httpx.AsyncClient object at 0x7f54314b4d10>
+client = <httpx.AsyncClient object at 0x7f8af19a00e0>
 
     @pytest.fixture
     async def token(client: AsyncClient) -> str:
@@ -6196,7 +6196,7 @@ backend/tests/conftest.py:67: AssertionError
 =================================== FAILURES ===================================
 _____________________ test_duplicate_username_is_rejected ______________________
 
-client = <httpx.AsyncClient object at 0x7f5433f52930>
+client = <httpx.AsyncClient object at 0x7f8af4b47ad0>
 
     async def test_duplicate_username_is_rejected(client):
         """重复用户名返回 409。"""
@@ -6210,11 +6210,11 @@ backend/tests/test_auth.py:16: AssertionError
 INFO     httpx:_client.py:1740 HTTP Request: POST http://test/api/auth/register "HTTP/1.1 409 Conflict"
 __________________________ test_json_field_round_trip __________________________
 
-self = <sqlalchemy.engine.base.Connection object at 0x7f5433b5f8f0>
-dialect = <sqlalchemy.dialects.postgresql.psycopg.PGDialectAsync_psycopg object at 0x7f5433b5f110>
-context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg object at 0x7f5433b5f8c0>
-statement = <sqlalchemy.dialects.postgresql.psycopg.PGCompiler_psycopg object at 0x7f5433b5ffb0>
-parameters = [{'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 322902, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 322906, tzinfo=datetime.timezone.utc)}]
+self = <sqlalchemy.engine.base.Connection object at 0x7f8af274faa0>
+dialect = <sqlalchemy.dialects.postgresql.psycopg.PGDialectAsync_psycopg object at 0x7f8af274d220>
+context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg object at 0x7f8af274fb30>
+statement = <sqlalchemy.dialects.postgresql.psycopg.PGCompiler_psycopg object at 0x7f8af274f800>
+parameters = [{'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 12, 29, 13, 46, 7, 717918, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 13, 46, 7, 717920, tzinfo=datetime.timezone.utc)}]
 
     def _exec_single_context(
         self,
@@ -6328,11 +6328,11 @@ parameters = [{'username': 'u', 'password_hash': 'x', 'created_at': datetime.dat
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1977: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.dialects.postgresql.psycopg.PGDialectAsync_psycopg object at 0x7f5433b5f110>
-cursor = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f5433bd7380>
+self = <sqlalchemy.dialects.postgresql.psycopg.PGDialectAsync_psycopg object at 0x7f8af274d220>
+cursor = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f8af27c3100>
 statement = 'INSERT INTO users (username, password_hash, created_at, updated_at) VALUES (%(username)s::VARCHAR, %(password_hash)s::VARCHAR, %(created_at)s::TIMESTAMP WITH TIME ZONE, %(updated_at)s::TIMESTAMP WITH TIME ZONE) RETURNING users.id'
-parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 322902, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 322906, tzinfo=datetime.timezone.utc)}
-context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg object at 0x7f5433b5f8c0>
+parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 12, 29, 13, 46, 7, 717918, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 13, 46, 7, 717920, tzinfo=datetime.timezone.utc)}
+context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg object at 0x7f8af274fb30>
 
     def do_execute(self, cursor, statement, parameters, context=None):
 >       cursor.execute(statement, parameters)
@@ -6340,9 +6340,9 @@ context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg obj
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/engine/default.py:1192: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f5433bd7380>
+self = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f8af27c3100>
 operation = 'INSERT INTO users (username, password_hash, created_at, updated_at) VALUES (%(username)s::VARCHAR, %(password_hash)s::VARCHAR, %(created_at)s::TIMESTAMP WITH TIME ZONE, %(updated_at)s::TIMESTAMP WITH TIME ZONE) RETURNING users.id'
-parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 322902, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 322906, tzinfo=datetime.timezone.utc)}
+parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 12, 29, 13, 46, 7, 717918, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 13, 46, 7, 717920, tzinfo=datetime.timezone.utc)}
 
     def execute(
         self,
@@ -6360,7 +6360,7 @@ parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.date
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/connectors/asyncio.py:261: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <AdaptedConnection <psycopg.AsyncConnection [IDLE] (host=localhost user=postgres database=devorchestra_test) at 0x7f5433b5ef30>>
+self = <AdaptedConnection <psycopg.AsyncConnection [IDLE] (host=localhost user=postgres database=devorchestra_test) at 0x7f8af274f140>>
 error = UniqueViolation('duplicate key value violates unique constraint "uq_users_username"\nDETAIL:  Key (username)=(u) already exists.')
 
     def _handle_exception(self, error: Exception) -> NoReturn:
@@ -6370,7 +6370,7 @@ error = UniqueViolation('duplicate key value violates unique constraint "uq_user
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 cls = <class 'sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_connection'>
-dbapi = <sqlalchemy.dialects.postgresql.psycopg.PsycopgAdaptDBAPI object at 0x7f5433b5f0e0>
+dbapi = <sqlalchemy.dialects.postgresql.psycopg.PsycopgAdaptDBAPI object at 0x7f8af274f260>
 error = UniqueViolation('duplicate key value violates unique constraint "uq_users_username"\nDETAIL:  Key (username)=(u) already exists.')
 
     @classmethod
@@ -6384,9 +6384,9 @@ error = UniqueViolation('duplicate key value violates unique constraint "uq_user
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/connectors/asyncio.py:427: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f5433bd7380>
+self = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f8af27c3100>
 operation = 'INSERT INTO users (username, password_hash, created_at, updated_at) VALUES (%(username)s::VARCHAR, %(password_hash)s::VARCHAR, %(created_at)s::TIMESTAMP WITH TIME ZONE, %(updated_at)s::TIMESTAMP WITH TIME ZONE) RETURNING users.id'
-parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 322902, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 322906, tzinfo=datetime.timezone.utc)}
+parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 12, 29, 13, 46, 7, 717918, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 13, 46, 7, 717920, tzinfo=datetime.timezone.utc)}
 
     def execute(
         self,
@@ -6400,7 +6400,7 @@ parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.date
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/connectors/asyncio.py:256: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-awaitable = <coroutine object AsyncAdapt_psycopg_cursor._execute_async at 0x7f5433fa3e20>
+awaitable = <coroutine object AsyncAdapt_psycopg_cursor._execute_async at 0x7f8af4b93f10>
 
     def await_(awaitable: Awaitable[_T]) -> _T:
         """Awaits an async function in a sync method.
@@ -6432,7 +6432,7 @@ awaitable = <coroutine object AsyncAdapt_psycopg_cursor._execute_async at 0x7f54
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/util/concurrency.py:171: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-fn = <bound method Session.flush of <sqlalchemy.orm.session.Session object at 0x7f5433b5d850>>
+fn = <bound method Session.flush of <sqlalchemy.orm.session.Session object at 0x7f8af274d160>>
 _require_await = False, args = (), kwargs = {'objects': None}
 
     async def greenlet_spawn(
@@ -6473,9 +6473,9 @@ _require_await = False, args = (), kwargs = {'objects': None}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/util/concurrency.py:209: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f5433bd7380>
+self = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f8af27c3100>
 operation = 'INSERT INTO users (username, password_hash, created_at, updated_at) VALUES (%(username)s::VARCHAR, %(password_hash)s::VARCHAR, %(created_at)s::TIMESTAMP WITH TIME ZONE, %(updated_at)s::TIMESTAMP WITH TIME ZONE) RETURNING users.id'
-parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 322902, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 322906, tzinfo=datetime.timezone.utc)}
+parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 12, 29, 13, 46, 7, 717918, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 13, 46, 7, 717920, tzinfo=datetime.timezone.utc)}
 
     async def _execute_async(self, operation, parameters):
         # override to not use mutex, psycopg3 already has mutex
@@ -6489,9 +6489,9 @@ parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.date
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/dialects/postgresql/psycopg.py:631: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <psycopg.AsyncCursor [closed] [IDLE] (host=localhost user=postgres database=devorchestra_test) at 0x7f5433b0e150>
+self = <psycopg.AsyncCursor [closed] [IDLE] (host=localhost user=postgres database=devorchestra_test) at 0x7f8af2702090>
 query = 'INSERT INTO users (username, password_hash, created_at, updated_at) VALUES (%(username)s::VARCHAR, %(password_hash)s::VARCHAR, %(created_at)s::TIMESTAMP WITH TIME ZONE, %(updated_at)s::TIMESTAMP WITH TIME ZONE) RETURNING users.id'
-params = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 322902, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 322906, tzinfo=datetime.timezone.utc)}
+params = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 12, 29, 13, 46, 7, 717918, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 13, 46, 7, 717920, tzinfo=datetime.timezone.utc)}
 prepare = None, binary = None
 
     async def execute(
@@ -6519,7 +6519,7 @@ E           DETAIL:  Key (username)=(u) already exists.
 
 The above exception was the direct cause of the following exception:
 
-session = <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x7f5433b5cb30>
+session = <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x7f8af274c290>
 
     async def test_json_field_round_trip(session):
         """JSON 字段（列表）能正确写入和读回。"""
@@ -6530,7 +6530,7 @@ session = <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x7f5433b5cb30>
 backend/tests/test_db.py:51: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x7f5433b5cb30>
+self = <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x7f8af274c290>
 objects = None
 
     async def flush(self, objects: Optional[Sequence[Any]] = None) -> None:
@@ -6546,7 +6546,7 @@ objects = None
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/ext/asyncio/session.py:1031: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-fn = <bound method Session.flush of <sqlalchemy.orm.session.Session object at 0x7f5433b5d850>>
+fn = <bound method Session.flush of <sqlalchemy.orm.session.Session object at 0x7f8af274d160>>
 _require_await = False, args = (), kwargs = {'objects': None}
 
     async def greenlet_spawn(
@@ -6594,7 +6594,7 @@ _require_await = False, args = (), kwargs = {'objects': None}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/util/concurrency.py:216: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.orm.session.Session object at 0x7f5433b5d850>, objects = None
+self = <sqlalchemy.orm.session.Session object at 0x7f8af274d160>, objects = None
 
     def flush(self, objects: Optional[Sequence[Any]] = None) -> None:
         """Flush all the object changes to the database.
@@ -6633,7 +6633,7 @@ self = <sqlalchemy.orm.session.Session object at 0x7f5433b5d850>, objects = None
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/orm/session.py:4626: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.orm.session.Session object at 0x7f5433b5d850>, objects = None
+self = <sqlalchemy.orm.session.Session object at 0x7f8af274d160>, objects = None
 
     def _flush(self, objects=None):
 >       return target(fn, self, objects=objects)
@@ -6642,8 +6642,8 @@ self = <sqlalchemy.orm.session.Session object at 0x7f5433b5d850>, objects = None
 <sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>:2: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-fn = <function Session._flush at 0x7f544554bd80>
-args = (<sqlalchemy.orm.session.Session object at 0x7f5433b5d850>,)
+fn = <function Session._flush at 0x7f8b063bbd80>
+args = (<sqlalchemy.orm.session.Session object at 0x7f8af274d160>,)
 kwargs = {'objects': None}
 
     @decorator
@@ -6684,7 +6684,7 @@ kwargs = {'objects': None}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/util/deprecations.py:281: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.orm.session.Session object at 0x7f5433b5d850>, objects = None
+self = <sqlalchemy.orm.session.Session object at 0x7f8af274d160>, objects = None
 
     @deprecated_params(
         objects=(
@@ -6814,7 +6814,7 @@ self = <sqlalchemy.orm.session.Session object at 0x7f5433b5d850>, objects = None
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/orm/session.py:4769: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.util.langhelpers.safe_reraise object at 0x7f5433b5edd0>
+self = <sqlalchemy.util.langhelpers.safe_reraise object at 0x7f8af274fd90>
 type_ = None, value = None, traceback = None
 
     def __exit__(
@@ -6834,7 +6834,7 @@ type_ = None, value = None, traceback = None
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:166: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.orm.session.Session object at 0x7f5433b5d850>, objects = None
+self = <sqlalchemy.orm.session.Session object at 0x7f8af274d160>, objects = None
 
     @deprecated_params(
         objects=(
@@ -6924,7 +6924,7 @@ self = <sqlalchemy.orm.session.Session object at 0x7f5433b5d850>, objects = None
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/orm/session.py:4730: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.orm.unitofwork.UOWTransaction object at 0x7f5433b5f5f0>
+self = <sqlalchemy.orm.unitofwork.UOWTransaction object at 0x7f8af274f7a0>
 
     def execute(self) -> None:
         postsort_actions = self._generate_actions()
@@ -6957,7 +6957,7 @@ self = <sqlalchemy.orm.unitofwork.UOWTransaction object at 0x7f5433b5f5f0>
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = _SaveUpdateAll(Mapper[User(users)])
-uow = <sqlalchemy.orm.unitofwork.UOWTransaction object at 0x7f5433b5f5f0>
+uow = <sqlalchemy.orm.unitofwork.UOWTransaction object at 0x7f8af274f7a0>
 
     @util.preload_module("sqlalchemy.orm.persistence")
     def execute(self, uow):
@@ -6970,9 +6970,9 @@ uow = <sqlalchemy.orm.unitofwork.UOWTransaction object at 0x7f5433b5f5f0>
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/orm/unitofwork.py:643: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-base_mapper = <Mapper at 0x7f5444b1bda0; User>
-states = <generator object UOWTransaction.states_for_mapper_hierarchy at 0x7f5434d987c0>
-uowtransaction = <sqlalchemy.orm.unitofwork.UOWTransaction object at 0x7f5433b5f5f0>
+base_mapper = <Mapper at 0x7f8b05a7c8f0; User>
+states = <generator object UOWTransaction.states_for_mapper_hierarchy at 0x7f8af4b908b0>
+uowtransaction = <sqlalchemy.orm.unitofwork.UOWTransaction object at 0x7f8af274f7a0>
 single = False
 
     def _save_obj(base_mapper, states, uowtransaction, single=False):
@@ -7039,13 +7039,13 @@ single = False
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/orm/persistence.py:92: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-base_mapper = <Mapper at 0x7f5444b1bda0; User>
-uowtransaction = <sqlalchemy.orm.unitofwork.UOWTransaction object at 0x7f5433b5f5f0>
-mapper = <Mapper at 0x7f5444b1bda0; User>
-table = Table('users', MetaData(), Column('id', Integer(), table=<users>, primary_key=True, nullable=False), Column('username'...<function utcnow at 0x7f5444b9ab60>), default=CallableColumnDefault(<function utcnow at 0x7f5444b9aac0>)), schema=None)
-insert = <generator object _collect_insert_commands at 0x7f5433bd01d0>
+base_mapper = <Mapper at 0x7f8b05a7c8f0; User>
+uowtransaction = <sqlalchemy.orm.unitofwork.UOWTransaction object at 0x7f8af274f7a0>
+mapper = <Mapper at 0x7f8b05a7c8f0; User>
+table = Table('users', MetaData(), Column('id', Integer(), table=<users>, primary_key=True, nullable=False), Column('username'...<function utcnow at 0x7f8b05a86b60>), default=CallableColumnDefault(<function utcnow at 0x7f8b05a86ac0>)), schema=None)
+insert = <generator object _collect_insert_commands at 0x7f8af27c41d0>
 bookkeeping = True, use_orm_insert_stmt = None
-execution_options = {'compiled_cache': <sqlalchemy.util._collections.LRUCache object at 0x7f5433f59580>}
+execution_options = {'compiled_cache': <sqlalchemy.util._collections.LRUCache object at 0x7f8af4b6a9d0>}
 
     def _emit_insert_statements(
         base_mapper,
@@ -7327,10 +7327,10 @@ execution_options = {'compiled_cache': <sqlalchemy.util._collections.LRUCache ob
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/orm/persistence.py:1250: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.engine.base.Connection object at 0x7f5433b5f8f0>
-statement = <sqlalchemy.sql.dml.Insert object at 0x7f5434e86f00>
-parameters = {'username': 'u', 'password_hash': 'x'}
-execution_options = {'compiled_cache': <sqlalchemy.util._collections.LRUCache object at 0x7f5433f59580>}
+self = <sqlalchemy.engine.base.Connection object at 0x7f8af274faa0>
+statement = <sqlalchemy.sql.dml.Insert object at 0x7f8af4b6ef00>
+parameters = {'password_hash': 'x', 'username': 'u'}
+execution_options = {'compiled_cache': <sqlalchemy.util._collections.LRUCache object at 0x7f8af4b6a9d0>}
 
     def execute(
         self,
@@ -7385,10 +7385,10 @@ execution_options = {'compiled_cache': <sqlalchemy.util._collections.LRUCache ob
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1494: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.sql.dml.Insert object at 0x7f5434e86f00>
-connection = <sqlalchemy.engine.base.Connection object at 0x7f5433b5f8f0>
-distilled_params = [{'username': 'u', 'password_hash': 'x'}]
-execution_options = {'compiled_cache': <sqlalchemy.util._collections.LRUCache object at 0x7f5433f59580>}
+self = <sqlalchemy.sql.dml.Insert object at 0x7f8af4b6ef00>
+connection = <sqlalchemy.engine.base.Connection object at 0x7f8af274faa0>
+distilled_params = [{'password_hash': 'x', 'username': 'u'}]
+execution_options = {'compiled_cache': <sqlalchemy.util._collections.LRUCache object at 0x7f8af4b6a9d0>}
 
     def _execute_on_connection(
         self,
@@ -7406,10 +7406,10 @@ execution_options = {'compiled_cache': <sqlalchemy.util._collections.LRUCache ob
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/sql/elements.py:534: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.engine.base.Connection object at 0x7f5433b5f8f0>
-elem = <sqlalchemy.sql.dml.Insert object at 0x7f5434e86f00>
-distilled_parameters = [{'username': 'u', 'password_hash': 'x'}]
-execution_options = {'compiled_cache': <sqlalchemy.util._collections.LRUCache object at 0x7f5433f59580>}
+self = <sqlalchemy.engine.base.Connection object at 0x7f8af274faa0>
+elem = <sqlalchemy.sql.dml.Insert object at 0x7f8af4b6ef00>
+distilled_parameters = [{'password_hash': 'x', 'username': 'u'}]
+execution_options = {'compiled_cache': <sqlalchemy.util._collections.LRUCache object at 0x7f8af4b6a9d0>}
 
     def _execute_clauseelement(
         self,
@@ -7478,13 +7478,13 @@ execution_options = {'compiled_cache': <sqlalchemy.util._collections.LRUCache ob
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1714: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.engine.base.Connection object at 0x7f5433b5f8f0>
-dialect = <sqlalchemy.dialects.postgresql.psycopg.PGDialectAsync_psycopg object at 0x7f5433b5f110>
+self = <sqlalchemy.engine.base.Connection object at 0x7f8af274faa0>
+dialect = <sqlalchemy.dialects.postgresql.psycopg.PGDialectAsync_psycopg object at 0x7f8af274d220>
 constructor = <bound method DefaultExecutionContext._init_compiled of <class 'sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg'>>
-statement = <sqlalchemy.dialects.postgresql.psycopg.PGCompiler_psycopg object at 0x7f5433b5ffb0>
-parameters = [{'username': 'u', 'password_hash': 'x'}]
-execution_options = immutabledict({'compiled_cache': <sqlalchemy.util._collections.LRUCache object at 0x7f5433f59580>})
-args = (<sqlalchemy.dialects.postgresql.psycopg.PGCompiler_psycopg object at 0x7f5433b5ffb0>, [{'username': 'u', 'password_hash': 'x'}], <sqlalchemy.sql.dml.Insert object at 0x7f5434e86f00>, [])
+statement = <sqlalchemy.dialects.postgresql.psycopg.PGCompiler_psycopg object at 0x7f8af274f800>
+parameters = [{'password_hash': 'x', 'username': 'u'}]
+execution_options = immutabledict({'compiled_cache': <sqlalchemy.util._collections.LRUCache object at 0x7f8af4b6a9d0>})
+args = (<sqlalchemy.dialects.postgresql.psycopg.PGCompiler_psycopg object at 0x7f8af274f800>, [{'password_hash': 'x', 'username': 'u'}], <sqlalchemy.sql.dml.Insert object at 0x7f8af4b6ef00>, [])
 kw = {'cache_hit': <CacheStats.CACHE_MISS: 1>, 'param_dict': None}
 
     def _execute_context(
@@ -7549,11 +7549,11 @@ kw = {'cache_hit': <CacheStats.CACHE_MISS: 1>, 'param_dict': None}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1868: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.engine.base.Connection object at 0x7f5433b5f8f0>
-dialect = <sqlalchemy.dialects.postgresql.psycopg.PGDialectAsync_psycopg object at 0x7f5433b5f110>
-context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg object at 0x7f5433b5f8c0>
-statement = <sqlalchemy.dialects.postgresql.psycopg.PGCompiler_psycopg object at 0x7f5433b5ffb0>
-parameters = [{'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 322902, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 322906, tzinfo=datetime.timezone.utc)}]
+self = <sqlalchemy.engine.base.Connection object at 0x7f8af274faa0>
+dialect = <sqlalchemy.dialects.postgresql.psycopg.PGDialectAsync_psycopg object at 0x7f8af274d220>
+context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg object at 0x7f8af274fb30>
+statement = <sqlalchemy.dialects.postgresql.psycopg.PGCompiler_psycopg object at 0x7f8af274f800>
+parameters = [{'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 12, 29, 13, 46, 7, 717918, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 13, 46, 7, 717920, tzinfo=datetime.timezone.utc)}]
 
     def _exec_single_context(
         self,
@@ -7686,12 +7686,12 @@ parameters = [{'username': 'u', 'password_hash': 'x', 'created_at': datetime.dat
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1996: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.engine.base.Connection object at 0x7f5433b5f8f0>
+self = <sqlalchemy.engine.base.Connection object at 0x7f8af274faa0>
 e = UniqueViolation('duplicate key value violates unique constraint "uq_users_username"\nDETAIL:  Key (username)=(u) already exists.')
 statement = 'INSERT INTO users (username, password_hash, created_at, updated_at) VALUES (%(username)s::VARCHAR, %(password_hash)s::VARCHAR, %(created_at)s::TIMESTAMP WITH TIME ZONE, %(updated_at)s::TIMESTAMP WITH TIME ZONE) RETURNING users.id'
-parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 322902, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 322906, tzinfo=datetime.timezone.utc)}
-cursor = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f5433bd7380>
-context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg object at 0x7f5433b5f8c0>
+parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 12, 29, 13, 46, 7, 717918, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 13, 46, 7, 717920, tzinfo=datetime.timezone.utc)}
+cursor = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f8af27c3100>
+context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg object at 0x7f8af274fb30>
 is_sub_exec = False
 
     def _handle_dbapi_exception(
@@ -7830,11 +7830,11 @@ is_sub_exec = False
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/engine/base.py:2351: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.engine.base.Connection object at 0x7f5433b5f8f0>
-dialect = <sqlalchemy.dialects.postgresql.psycopg.PGDialectAsync_psycopg object at 0x7f5433b5f110>
-context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg object at 0x7f5433b5f8c0>
-statement = <sqlalchemy.dialects.postgresql.psycopg.PGCompiler_psycopg object at 0x7f5433b5ffb0>
-parameters = [{'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 322902, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 322906, tzinfo=datetime.timezone.utc)}]
+self = <sqlalchemy.engine.base.Connection object at 0x7f8af274faa0>
+dialect = <sqlalchemy.dialects.postgresql.psycopg.PGDialectAsync_psycopg object at 0x7f8af274d220>
+context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg object at 0x7f8af274fb30>
+statement = <sqlalchemy.dialects.postgresql.psycopg.PGCompiler_psycopg object at 0x7f8af274f800>
+parameters = [{'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 12, 29, 13, 46, 7, 717918, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 13, 46, 7, 717920, tzinfo=datetime.timezone.utc)}]
 
     def _exec_single_context(
         self,
@@ -7948,11 +7948,11 @@ parameters = [{'username': 'u', 'password_hash': 'x', 'created_at': datetime.dat
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1977: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.dialects.postgresql.psycopg.PGDialectAsync_psycopg object at 0x7f5433b5f110>
-cursor = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f5433bd7380>
+self = <sqlalchemy.dialects.postgresql.psycopg.PGDialectAsync_psycopg object at 0x7f8af274d220>
+cursor = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f8af27c3100>
 statement = 'INSERT INTO users (username, password_hash, created_at, updated_at) VALUES (%(username)s::VARCHAR, %(password_hash)s::VARCHAR, %(created_at)s::TIMESTAMP WITH TIME ZONE, %(updated_at)s::TIMESTAMP WITH TIME ZONE) RETURNING users.id'
-parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 322902, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 322906, tzinfo=datetime.timezone.utc)}
-context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg object at 0x7f5433b5f8c0>
+parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 12, 29, 13, 46, 7, 717918, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 13, 46, 7, 717920, tzinfo=datetime.timezone.utc)}
+context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg object at 0x7f8af274fb30>
 
     def do_execute(self, cursor, statement, parameters, context=None):
 >       cursor.execute(statement, parameters)
@@ -7960,9 +7960,9 @@ context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg obj
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/engine/default.py:1192: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f5433bd7380>
+self = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f8af27c3100>
 operation = 'INSERT INTO users (username, password_hash, created_at, updated_at) VALUES (%(username)s::VARCHAR, %(password_hash)s::VARCHAR, %(created_at)s::TIMESTAMP WITH TIME ZONE, %(updated_at)s::TIMESTAMP WITH TIME ZONE) RETURNING users.id'
-parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 322902, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 322906, tzinfo=datetime.timezone.utc)}
+parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 12, 29, 13, 46, 7, 717918, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 13, 46, 7, 717920, tzinfo=datetime.timezone.utc)}
 
     def execute(
         self,
@@ -7980,7 +7980,7 @@ parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.date
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/connectors/asyncio.py:261: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <AdaptedConnection <psycopg.AsyncConnection [IDLE] (host=localhost user=postgres database=devorchestra_test) at 0x7f5433b5ef30>>
+self = <AdaptedConnection <psycopg.AsyncConnection [IDLE] (host=localhost user=postgres database=devorchestra_test) at 0x7f8af274f140>>
 error = UniqueViolation('duplicate key value violates unique constraint "uq_users_username"\nDETAIL:  Key (username)=(u) already exists.')
 
     def _handle_exception(self, error: Exception) -> NoReturn:
@@ -7990,7 +7990,7 @@ error = UniqueViolation('duplicate key value violates unique constraint "uq_user
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 cls = <class 'sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_connection'>
-dbapi = <sqlalchemy.dialects.postgresql.psycopg.PsycopgAdaptDBAPI object at 0x7f5433b5f0e0>
+dbapi = <sqlalchemy.dialects.postgresql.psycopg.PsycopgAdaptDBAPI object at 0x7f8af274f260>
 error = UniqueViolation('duplicate key value violates unique constraint "uq_users_username"\nDETAIL:  Key (username)=(u) already exists.')
 
     @classmethod
@@ -8004,9 +8004,9 @@ error = UniqueViolation('duplicate key value violates unique constraint "uq_user
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/connectors/asyncio.py:427: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f5433bd7380>
+self = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f8af27c3100>
 operation = 'INSERT INTO users (username, password_hash, created_at, updated_at) VALUES (%(username)s::VARCHAR, %(password_hash)s::VARCHAR, %(created_at)s::TIMESTAMP WITH TIME ZONE, %(updated_at)s::TIMESTAMP WITH TIME ZONE) RETURNING users.id'
-parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 322902, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 322906, tzinfo=datetime.timezone.utc)}
+parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 12, 29, 13, 46, 7, 717918, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 13, 46, 7, 717920, tzinfo=datetime.timezone.utc)}
 
     def execute(
         self,
@@ -8020,7 +8020,7 @@ parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.date
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/connectors/asyncio.py:256: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-awaitable = <coroutine object AsyncAdapt_psycopg_cursor._execute_async at 0x7f5433fa3e20>
+awaitable = <coroutine object AsyncAdapt_psycopg_cursor._execute_async at 0x7f8af4b93f10>
 
     def await_(awaitable: Awaitable[_T]) -> _T:
         """Awaits an async function in a sync method.
@@ -8052,7 +8052,7 @@ awaitable = <coroutine object AsyncAdapt_psycopg_cursor._execute_async at 0x7f54
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/util/concurrency.py:171: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-fn = <bound method Session.flush of <sqlalchemy.orm.session.Session object at 0x7f5433b5d850>>
+fn = <bound method Session.flush of <sqlalchemy.orm.session.Session object at 0x7f8af274d160>>
 _require_await = False, args = (), kwargs = {'objects': None}
 
     async def greenlet_spawn(
@@ -8093,9 +8093,9 @@ _require_await = False, args = (), kwargs = {'objects': None}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/util/concurrency.py:209: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f5433bd7380>
+self = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f8af27c3100>
 operation = 'INSERT INTO users (username, password_hash, created_at, updated_at) VALUES (%(username)s::VARCHAR, %(password_hash)s::VARCHAR, %(created_at)s::TIMESTAMP WITH TIME ZONE, %(updated_at)s::TIMESTAMP WITH TIME ZONE) RETURNING users.id'
-parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 322902, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 322906, tzinfo=datetime.timezone.utc)}
+parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 12, 29, 13, 46, 7, 717918, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 13, 46, 7, 717920, tzinfo=datetime.timezone.utc)}
 
     async def _execute_async(self, operation, parameters):
         # override to not use mutex, psycopg3 already has mutex
@@ -8109,9 +8109,9 @@ parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.date
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/dialects/postgresql/psycopg.py:631: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <psycopg.AsyncCursor [closed] [IDLE] (host=localhost user=postgres database=devorchestra_test) at 0x7f5433b0e150>
+self = <psycopg.AsyncCursor [closed] [IDLE] (host=localhost user=postgres database=devorchestra_test) at 0x7f8af2702090>
 query = 'INSERT INTO users (username, password_hash, created_at, updated_at) VALUES (%(username)s::VARCHAR, %(password_hash)s::VARCHAR, %(created_at)s::TIMESTAMP WITH TIME ZONE, %(updated_at)s::TIMESTAMP WITH TIME ZONE) RETURNING users.id'
-params = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 322902, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 322906, tzinfo=datetime.timezone.utc)}
+params = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 12, 29, 13, 46, 7, 717918, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 13, 46, 7, 717920, tzinfo=datetime.timezone.utc)}
 prepare = None, binary = None
 
     async def execute(
@@ -8135,17 +8135,17 @@ prepare = None, binary = None
 E           sqlalchemy.exc.IntegrityError: (psycopg.errors.UniqueViolation) duplicate key value violates unique constraint "uq_users_username"
 E           DETAIL:  Key (username)=(u) already exists.
 E           [SQL: INSERT INTO users (username, password_hash, created_at, updated_at) VALUES (%(username)s::VARCHAR, %(password_hash)s::VARCHAR, %(created_at)s::TIMESTAMP WITH TIME ZONE, %(updated_at)s::TIMESTAMP WITH TIME ZONE) RETURNING users.id]
-E           [parameters: {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 322902, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 322906, tzinfo=datetime.timezone.utc)}]
+E           [parameters: {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 12, 29, 13, 46, 7, 717918, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 13, 46, 7, 717920, tzinfo=datetime.timezone.utc)}]
 E           (Background on this error at: https://sqlalche.me/e/21/gkpj)
 
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/psycopg/cursor_async.py:117: IntegrityError
 _____________________ test_naive_datetime_is_stored_as_utc _____________________
 
-self = <sqlalchemy.engine.base.Connection object at 0x7f5433bfb500>
-dialect = <sqlalchemy.dialects.postgresql.psycopg.PGDialectAsync_psycopg object at 0x7f5433bfbb60>
-context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg object at 0x7f5433b5e1b0>
-statement = <sqlalchemy.dialects.postgresql.psycopg.PGCompiler_psycopg object at 0x7f5433bfa8d0>
-parameters = [{'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 666517, tzinfo=datetime.timezone.utc)}]
+self = <sqlalchemy.engine.base.Connection object at 0x7f8af27f4470>
+dialect = <sqlalchemy.dialects.postgresql.psycopg.PGDialectAsync_psycopg object at 0x7f8af27f7ce0>
+context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg object at 0x7f8af274df40>
+statement = <sqlalchemy.dialects.postgresql.psycopg.PGCompiler_psycopg object at 0x7f8af27f5e20>
+parameters = [{'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 13, 46, 8, 15426, tzinfo=datetime.timezone.utc)}]
 
     def _exec_single_context(
         self,
@@ -8259,11 +8259,11 @@ parameters = [{'username': 'u', 'password_hash': 'x', 'created_at': datetime.dat
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1977: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.dialects.postgresql.psycopg.PGDialectAsync_psycopg object at 0x7f5433bfbb60>
-cursor = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f5430a90680>
+self = <sqlalchemy.dialects.postgresql.psycopg.PGDialectAsync_psycopg object at 0x7f8af27f7ce0>
+cursor = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f8af1b35530>
 statement = 'INSERT INTO users (username, password_hash, created_at, updated_at) VALUES (%(username)s::VARCHAR, %(password_hash)s::VARCHAR, %(created_at)s::TIMESTAMP WITH TIME ZONE, %(updated_at)s::TIMESTAMP WITH TIME ZONE) RETURNING users.id'
-parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 666517, tzinfo=datetime.timezone.utc)}
-context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg object at 0x7f5433b5e1b0>
+parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 13, 46, 8, 15426, tzinfo=datetime.timezone.utc)}
+context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg object at 0x7f8af274df40>
 
     def do_execute(self, cursor, statement, parameters, context=None):
 >       cursor.execute(statement, parameters)
@@ -8271,9 +8271,9 @@ context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg obj
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/engine/default.py:1192: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f5430a90680>
+self = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f8af1b35530>
 operation = 'INSERT INTO users (username, password_hash, created_at, updated_at) VALUES (%(username)s::VARCHAR, %(password_hash)s::VARCHAR, %(created_at)s::TIMESTAMP WITH TIME ZONE, %(updated_at)s::TIMESTAMP WITH TIME ZONE) RETURNING users.id'
-parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 666517, tzinfo=datetime.timezone.utc)}
+parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 13, 46, 8, 15426, tzinfo=datetime.timezone.utc)}
 
     def execute(
         self,
@@ -8291,7 +8291,7 @@ parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.date
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/connectors/asyncio.py:261: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <AdaptedConnection <psycopg.AsyncConnection [IDLE] (host=localhost user=postgres database=devorchestra_test) at 0x7f5433bfbe00>>
+self = <AdaptedConnection <psycopg.AsyncConnection [IDLE] (host=localhost user=postgres database=devorchestra_test) at 0x7f8af27f7f80>>
 error = UniqueViolation('duplicate key value violates unique constraint "uq_users_username"\nDETAIL:  Key (username)=(u) already exists.')
 
     def _handle_exception(self, error: Exception) -> NoReturn:
@@ -8301,7 +8301,7 @@ error = UniqueViolation('duplicate key value violates unique constraint "uq_user
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 cls = <class 'sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_connection'>
-dbapi = <sqlalchemy.dialects.postgresql.psycopg.PsycopgAdaptDBAPI object at 0x7f5433bfbb90>
+dbapi = <sqlalchemy.dialects.postgresql.psycopg.PsycopgAdaptDBAPI object at 0x7f8af27f7d10>
 error = UniqueViolation('duplicate key value violates unique constraint "uq_users_username"\nDETAIL:  Key (username)=(u) already exists.')
 
     @classmethod
@@ -8315,9 +8315,9 @@ error = UniqueViolation('duplicate key value violates unique constraint "uq_user
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/connectors/asyncio.py:427: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f5430a90680>
+self = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f8af1b35530>
 operation = 'INSERT INTO users (username, password_hash, created_at, updated_at) VALUES (%(username)s::VARCHAR, %(password_hash)s::VARCHAR, %(created_at)s::TIMESTAMP WITH TIME ZONE, %(updated_at)s::TIMESTAMP WITH TIME ZONE) RETURNING users.id'
-parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 666517, tzinfo=datetime.timezone.utc)}
+parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 13, 46, 8, 15426, tzinfo=datetime.timezone.utc)}
 
     def execute(
         self,
@@ -8331,7 +8331,7 @@ parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.date
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/connectors/asyncio.py:256: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-awaitable = <coroutine object AsyncAdapt_psycopg_cursor._execute_async at 0x7f5433fa3d30>
+awaitable = <coroutine object AsyncAdapt_psycopg_cursor._execute_async at 0x7f8af4b92f20>
 
     def await_(awaitable: Awaitable[_T]) -> _T:
         """Awaits an async function in a sync method.
@@ -8363,7 +8363,7 @@ awaitable = <coroutine object AsyncAdapt_psycopg_cursor._execute_async at 0x7f54
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/util/concurrency.py:171: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-fn = <bound method Session.commit of <sqlalchemy.orm.session.Session object at 0x7f5433b8cef0>>
+fn = <bound method Session.commit of <sqlalchemy.orm.session.Session object at 0x7f8af27f7950>>
 _require_await = False, args = (), kwargs = {}
 
     async def greenlet_spawn(
@@ -8404,9 +8404,9 @@ _require_await = False, args = (), kwargs = {}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/util/concurrency.py:209: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f5430a90680>
+self = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f8af1b35530>
 operation = 'INSERT INTO users (username, password_hash, created_at, updated_at) VALUES (%(username)s::VARCHAR, %(password_hash)s::VARCHAR, %(created_at)s::TIMESTAMP WITH TIME ZONE, %(updated_at)s::TIMESTAMP WITH TIME ZONE) RETURNING users.id'
-parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 666517, tzinfo=datetime.timezone.utc)}
+parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 13, 46, 8, 15426, tzinfo=datetime.timezone.utc)}
 
     async def _execute_async(self, operation, parameters):
         # override to not use mutex, psycopg3 already has mutex
@@ -8420,9 +8420,9 @@ parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.date
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/dialects/postgresql/psycopg.py:631: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <psycopg.AsyncCursor [closed] [IDLE] (host=localhost user=postgres database=devorchestra_test) at 0x7f5433b0ef90>
+self = <psycopg.AsyncCursor [closed] [IDLE] (host=localhost user=postgres database=devorchestra_test) at 0x7f8af2703050>
 query = 'INSERT INTO users (username, password_hash, created_at, updated_at) VALUES (%(username)s::VARCHAR, %(password_hash)s::VARCHAR, %(created_at)s::TIMESTAMP WITH TIME ZONE, %(updated_at)s::TIMESTAMP WITH TIME ZONE) RETURNING users.id'
-params = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 666517, tzinfo=datetime.timezone.utc)}
+params = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 13, 46, 8, 15426, tzinfo=datetime.timezone.utc)}
 prepare = None, binary = None
 
     async def execute(
@@ -8450,7 +8450,7 @@ E           DETAIL:  Key (username)=(u) already exists.
 
 The above exception was the direct cause of the following exception:
 
-session = <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x7f5433fadd30>
+session = <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x7f8af272bb60>
 
     async def test_naive_datetime_is_stored_as_utc(session):
         """写入没有时区的时间，读出时会被补成 UTC。"""
@@ -8460,7 +8460,7 @@ session = <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x7f5433fadd30>
 backend/tests/test_db.py:77: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x7f5433fadd30>
+self = <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x7f8af272bb60>
 
     async def commit(self) -> None:
         """Commit the current transaction in progress.
@@ -8475,7 +8475,7 @@ self = <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x7f5433fadd30>
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/ext/asyncio/session.py:1309: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-fn = <bound method Session.commit of <sqlalchemy.orm.session.Session object at 0x7f5433b8cef0>>
+fn = <bound method Session.commit of <sqlalchemy.orm.session.Session object at 0x7f8af27f7950>>
 _require_await = False, args = (), kwargs = {}
 
     async def greenlet_spawn(
@@ -8523,7 +8523,7 @@ _require_await = False, args = (), kwargs = {}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/util/concurrency.py:216: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.orm.session.Session object at 0x7f5433b8cef0>
+self = <sqlalchemy.orm.session.Session object at 0x7f8af27f7950>
 
     def commit(self) -> None:
         """Flush pending changes and commit the current transaction.
@@ -8566,7 +8566,7 @@ self = <sqlalchemy.orm.session.Session object at 0x7f5433b8cef0>
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/orm/session.py:2177: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.orm.session.SessionTransaction object at 0x7f542bc301d0>
+self = <sqlalchemy.orm.session.SessionTransaction object at 0x7f8af0c66410>
 _to_root = True
 
     def commit(self, _to_root=None):
@@ -8576,8 +8576,8 @@ _to_root = True
 <sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction.commit>:2: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-fn = <function SessionTransaction.commit at 0x7f544553b920>
-self = <sqlalchemy.orm.session.SessionTransaction object at 0x7f542bc301d0>
+fn = <function SessionTransaction.commit at 0x7f8b063ab920>
+self = <sqlalchemy.orm.session.SessionTransaction object at 0x7f8af0c66410>
 arg = (), kw = {'_to_root': True}
 
     @util.decorator
@@ -8630,7 +8630,7 @@ arg = (), kw = {'_to_root': True}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/orm/state_changes.py:137: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.orm.session.SessionTransaction object at 0x7f542bc301d0>
+self = <sqlalchemy.orm.session.SessionTransaction object at 0x7f8af0c66410>
 _to_root = True
 
     @_StateChange.declare_states(
@@ -8645,7 +8645,7 @@ _to_root = True
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/orm/session.py:1412: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.orm.session.SessionTransaction object at 0x7f542bc301d0>
+self = <sqlalchemy.orm.session.SessionTransaction object at 0x7f8af0c66410>
 
     def _prepare_impl(self):
 >       return target(fn, self)
@@ -8654,8 +8654,8 @@ self = <sqlalchemy.orm.session.SessionTransaction object at 0x7f542bc301d0>
 <sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction._prepare_impl>:2: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-fn = <function SessionTransaction._prepare_impl at 0x7f544553b740>
-self = <sqlalchemy.orm.session.SessionTransaction object at 0x7f542bc301d0>
+fn = <function SessionTransaction._prepare_impl at 0x7f8b063ab740>
+self = <sqlalchemy.orm.session.SessionTransaction object at 0x7f8af0c66410>
 arg = (), kw = {}
 
     @util.decorator
@@ -8708,7 +8708,7 @@ arg = (), kw = {}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/orm/state_changes.py:137: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.orm.session.SessionTransaction object at 0x7f542bc301d0>
+self = <sqlalchemy.orm.session.SessionTransaction object at 0x7f8af0c66410>
 
     @_StateChange.declare_states(
         (SessionTransactionState.ACTIVE,), SessionTransactionState.PREPARED
@@ -8732,7 +8732,7 @@ self = <sqlalchemy.orm.session.SessionTransaction object at 0x7f542bc301d0>
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/orm/session.py:1386: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.orm.session.Session object at 0x7f5433b8cef0>, objects = None
+self = <sqlalchemy.orm.session.Session object at 0x7f8af27f7950>, objects = None
 
     def flush(self, objects: Optional[Sequence[Any]] = None) -> None:
         """Flush all the object changes to the database.
@@ -8771,7 +8771,7 @@ self = <sqlalchemy.orm.session.Session object at 0x7f5433b8cef0>, objects = None
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/orm/session.py:4626: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.orm.session.Session object at 0x7f5433b8cef0>, objects = None
+self = <sqlalchemy.orm.session.Session object at 0x7f8af27f7950>, objects = None
 
     def _flush(self, objects=None):
 >       return target(fn, self, objects=objects)
@@ -8780,8 +8780,8 @@ self = <sqlalchemy.orm.session.Session object at 0x7f5433b8cef0>, objects = None
 <sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>:2: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-fn = <function Session._flush at 0x7f544554bd80>
-args = (<sqlalchemy.orm.session.Session object at 0x7f5433b8cef0>,)
+fn = <function Session._flush at 0x7f8b063bbd80>
+args = (<sqlalchemy.orm.session.Session object at 0x7f8af27f7950>,)
 kwargs = {'objects': None}
 
     @decorator
@@ -8822,7 +8822,7 @@ kwargs = {'objects': None}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/util/deprecations.py:281: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.orm.session.Session object at 0x7f5433b8cef0>, objects = None
+self = <sqlalchemy.orm.session.Session object at 0x7f8af27f7950>, objects = None
 
     @deprecated_params(
         objects=(
@@ -8952,7 +8952,7 @@ self = <sqlalchemy.orm.session.Session object at 0x7f5433b8cef0>, objects = None
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/orm/session.py:4769: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.util.langhelpers.safe_reraise object at 0x7f5433bf9ed0>
+self = <sqlalchemy.util.langhelpers.safe_reraise object at 0x7f8af272b5b0>
 type_ = None, value = None, traceback = None
 
     def __exit__(
@@ -8972,7 +8972,7 @@ type_ = None, value = None, traceback = None
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:166: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.orm.session.Session object at 0x7f5433b8cef0>, objects = None
+self = <sqlalchemy.orm.session.Session object at 0x7f8af27f7950>, objects = None
 
     @deprecated_params(
         objects=(
@@ -9062,7 +9062,7 @@ self = <sqlalchemy.orm.session.Session object at 0x7f5433b8cef0>, objects = None
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/orm/session.py:4730: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.orm.unitofwork.UOWTransaction object at 0x7f5433bf9f10>
+self = <sqlalchemy.orm.unitofwork.UOWTransaction object at 0x7f8af27f6990>
 
     def execute(self) -> None:
         postsort_actions = self._generate_actions()
@@ -9095,7 +9095,7 @@ self = <sqlalchemy.orm.unitofwork.UOWTransaction object at 0x7f5433bf9f10>
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = _SaveUpdateAll(Mapper[User(users)])
-uow = <sqlalchemy.orm.unitofwork.UOWTransaction object at 0x7f5433bf9f10>
+uow = <sqlalchemy.orm.unitofwork.UOWTransaction object at 0x7f8af27f6990>
 
     @util.preload_module("sqlalchemy.orm.persistence")
     def execute(self, uow):
@@ -9108,9 +9108,9 @@ uow = <sqlalchemy.orm.unitofwork.UOWTransaction object at 0x7f5433bf9f10>
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/orm/unitofwork.py:643: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-base_mapper = <Mapper at 0x7f5444b1bda0; User>
-states = <generator object UOWTransaction.states_for_mapper_hierarchy at 0x7f5433fa1e40>
-uowtransaction = <sqlalchemy.orm.unitofwork.UOWTransaction object at 0x7f5433bf9f10>
+base_mapper = <Mapper at 0x7f8b05a7c8f0; User>
+states = <generator object UOWTransaction.states_for_mapper_hierarchy at 0x7f8af4b93b50>
+uowtransaction = <sqlalchemy.orm.unitofwork.UOWTransaction object at 0x7f8af27f6990>
 single = False
 
     def _save_obj(base_mapper, states, uowtransaction, single=False):
@@ -9177,13 +9177,13 @@ single = False
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/orm/persistence.py:92: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-base_mapper = <Mapper at 0x7f5444b1bda0; User>
-uowtransaction = <sqlalchemy.orm.unitofwork.UOWTransaction object at 0x7f5433bf9f10>
-mapper = <Mapper at 0x7f5444b1bda0; User>
-table = Table('users', MetaData(), Column('id', Integer(), table=<users>, primary_key=True, nullable=False), Column('username'...<function utcnow at 0x7f5444b9ab60>), default=CallableColumnDefault(<function utcnow at 0x7f5444b9aac0>)), schema=None)
-insert = <generator object _collect_insert_commands at 0x7f5430c03240>
+base_mapper = <Mapper at 0x7f8b05a7c8f0; User>
+uowtransaction = <sqlalchemy.orm.unitofwork.UOWTransaction object at 0x7f8af27f6990>
+mapper = <Mapper at 0x7f8b05a7c8f0; User>
+table = Table('users', MetaData(), Column('id', Integer(), table=<users>, primary_key=True, nullable=False), Column('username'...<function utcnow at 0x7f8b05a86b60>), default=CallableColumnDefault(<function utcnow at 0x7f8b05a86ac0>)), schema=None)
+insert = <generator object _collect_insert_commands at 0x7f8af1cef3d0>
 bookkeeping = True, use_orm_insert_stmt = None
-execution_options = {'compiled_cache': <sqlalchemy.util._collections.LRUCache object at 0x7f5433f59580>}
+execution_options = {'compiled_cache': <sqlalchemy.util._collections.LRUCache object at 0x7f8af4b6a9d0>}
 
     def _emit_insert_statements(
         base_mapper,
@@ -9465,10 +9465,10 @@ execution_options = {'compiled_cache': <sqlalchemy.util._collections.LRUCache ob
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/orm/persistence.py:1250: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.engine.base.Connection object at 0x7f5433bfb500>
-statement = <sqlalchemy.sql.dml.Insert object at 0x7f5434e86f00>
-parameters = {'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5), 'username': 'u', 'password_hash': 'x'}
-execution_options = {'compiled_cache': <sqlalchemy.util._collections.LRUCache object at 0x7f5433f59580>}
+self = <sqlalchemy.engine.base.Connection object at 0x7f8af27f4470>
+statement = <sqlalchemy.sql.dml.Insert object at 0x7f8af4b6ef00>
+parameters = {'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5), 'username': 'u'}
+execution_options = {'compiled_cache': <sqlalchemy.util._collections.LRUCache object at 0x7f8af4b6a9d0>}
 
     def execute(
         self,
@@ -9523,10 +9523,10 @@ execution_options = {'compiled_cache': <sqlalchemy.util._collections.LRUCache ob
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1494: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.sql.dml.Insert object at 0x7f5434e86f00>
-connection = <sqlalchemy.engine.base.Connection object at 0x7f5433bfb500>
-distilled_params = [{'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5), 'username': 'u', 'password_hash': 'x'}]
-execution_options = {'compiled_cache': <sqlalchemy.util._collections.LRUCache object at 0x7f5433f59580>}
+self = <sqlalchemy.sql.dml.Insert object at 0x7f8af4b6ef00>
+connection = <sqlalchemy.engine.base.Connection object at 0x7f8af27f4470>
+distilled_params = [{'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5), 'username': 'u'}]
+execution_options = {'compiled_cache': <sqlalchemy.util._collections.LRUCache object at 0x7f8af4b6a9d0>}
 
     def _execute_on_connection(
         self,
@@ -9544,10 +9544,10 @@ execution_options = {'compiled_cache': <sqlalchemy.util._collections.LRUCache ob
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/sql/elements.py:534: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.engine.base.Connection object at 0x7f5433bfb500>
-elem = <sqlalchemy.sql.dml.Insert object at 0x7f5434e86f00>
-distilled_parameters = [{'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5), 'username': 'u', 'password_hash': 'x'}]
-execution_options = {'compiled_cache': <sqlalchemy.util._collections.LRUCache object at 0x7f5433f59580>}
+self = <sqlalchemy.engine.base.Connection object at 0x7f8af27f4470>
+elem = <sqlalchemy.sql.dml.Insert object at 0x7f8af4b6ef00>
+distilled_parameters = [{'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5), 'username': 'u'}]
+execution_options = {'compiled_cache': <sqlalchemy.util._collections.LRUCache object at 0x7f8af4b6a9d0>}
 
     def _execute_clauseelement(
         self,
@@ -9616,13 +9616,13 @@ execution_options = {'compiled_cache': <sqlalchemy.util._collections.LRUCache ob
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1714: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.engine.base.Connection object at 0x7f5433bfb500>
-dialect = <sqlalchemy.dialects.postgresql.psycopg.PGDialectAsync_psycopg object at 0x7f5433bfbb60>
+self = <sqlalchemy.engine.base.Connection object at 0x7f8af27f4470>
+dialect = <sqlalchemy.dialects.postgresql.psycopg.PGDialectAsync_psycopg object at 0x7f8af27f7ce0>
 constructor = <bound method DefaultExecutionContext._init_compiled of <class 'sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg'>>
-statement = <sqlalchemy.dialects.postgresql.psycopg.PGCompiler_psycopg object at 0x7f5433bfa8d0>
-parameters = [{'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5), 'username': 'u', 'password_hash': 'x'}]
-execution_options = immutabledict({'compiled_cache': <sqlalchemy.util._collections.LRUCache object at 0x7f5433f59580>})
-args = (<sqlalchemy.dialects.postgresql.psycopg.PGCompiler_psycopg object at 0x7f5433bfa8d0>, [{'created_at': datetime.dateti...026, 1, 2, 3, 4, 5), 'username': 'u', 'password_hash': 'x'}], <sqlalchemy.sql.dml.Insert object at 0x7f5434e86f00>, [])
+statement = <sqlalchemy.dialects.postgresql.psycopg.PGCompiler_psycopg object at 0x7f8af27f5e20>
+parameters = [{'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5), 'username': 'u'}]
+execution_options = immutabledict({'compiled_cache': <sqlalchemy.util._collections.LRUCache object at 0x7f8af4b6a9d0>})
+args = (<sqlalchemy.dialects.postgresql.psycopg.PGCompiler_psycopg object at 0x7f8af27f5e20>, [{'password_hash': 'x', 'create...': datetime.datetime(2026, 1, 2, 3, 4, 5), 'username': 'u'}], <sqlalchemy.sql.dml.Insert object at 0x7f8af4b6ef00>, [])
 kw = {'cache_hit': <CacheStats.CACHE_MISS: 1>, 'param_dict': None}
 
     def _execute_context(
@@ -9687,11 +9687,11 @@ kw = {'cache_hit': <CacheStats.CACHE_MISS: 1>, 'param_dict': None}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1868: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.engine.base.Connection object at 0x7f5433bfb500>
-dialect = <sqlalchemy.dialects.postgresql.psycopg.PGDialectAsync_psycopg object at 0x7f5433bfbb60>
-context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg object at 0x7f5433b5e1b0>
-statement = <sqlalchemy.dialects.postgresql.psycopg.PGCompiler_psycopg object at 0x7f5433bfa8d0>
-parameters = [{'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 666517, tzinfo=datetime.timezone.utc)}]
+self = <sqlalchemy.engine.base.Connection object at 0x7f8af27f4470>
+dialect = <sqlalchemy.dialects.postgresql.psycopg.PGDialectAsync_psycopg object at 0x7f8af27f7ce0>
+context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg object at 0x7f8af274df40>
+statement = <sqlalchemy.dialects.postgresql.psycopg.PGCompiler_psycopg object at 0x7f8af27f5e20>
+parameters = [{'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 13, 46, 8, 15426, tzinfo=datetime.timezone.utc)}]
 
     def _exec_single_context(
         self,
@@ -9824,12 +9824,12 @@ parameters = [{'username': 'u', 'password_hash': 'x', 'created_at': datetime.dat
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1996: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.engine.base.Connection object at 0x7f5433bfb500>
+self = <sqlalchemy.engine.base.Connection object at 0x7f8af27f4470>
 e = UniqueViolation('duplicate key value violates unique constraint "uq_users_username"\nDETAIL:  Key (username)=(u) already exists.')
 statement = 'INSERT INTO users (username, password_hash, created_at, updated_at) VALUES (%(username)s::VARCHAR, %(password_hash)s::VARCHAR, %(created_at)s::TIMESTAMP WITH TIME ZONE, %(updated_at)s::TIMESTAMP WITH TIME ZONE) RETURNING users.id'
-parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 666517, tzinfo=datetime.timezone.utc)}
-cursor = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f5430a90680>
-context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg object at 0x7f5433b5e1b0>
+parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 13, 46, 8, 15426, tzinfo=datetime.timezone.utc)}
+cursor = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f8af1b35530>
+context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg object at 0x7f8af274df40>
 is_sub_exec = False
 
     def _handle_dbapi_exception(
@@ -9968,11 +9968,11 @@ is_sub_exec = False
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/engine/base.py:2351: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.engine.base.Connection object at 0x7f5433bfb500>
-dialect = <sqlalchemy.dialects.postgresql.psycopg.PGDialectAsync_psycopg object at 0x7f5433bfbb60>
-context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg object at 0x7f5433b5e1b0>
-statement = <sqlalchemy.dialects.postgresql.psycopg.PGCompiler_psycopg object at 0x7f5433bfa8d0>
-parameters = [{'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 666517, tzinfo=datetime.timezone.utc)}]
+self = <sqlalchemy.engine.base.Connection object at 0x7f8af27f4470>
+dialect = <sqlalchemy.dialects.postgresql.psycopg.PGDialectAsync_psycopg object at 0x7f8af27f7ce0>
+context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg object at 0x7f8af274df40>
+statement = <sqlalchemy.dialects.postgresql.psycopg.PGCompiler_psycopg object at 0x7f8af27f5e20>
+parameters = [{'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 13, 46, 8, 15426, tzinfo=datetime.timezone.utc)}]
 
     def _exec_single_context(
         self,
@@ -10086,11 +10086,11 @@ parameters = [{'username': 'u', 'password_hash': 'x', 'created_at': datetime.dat
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1977: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.dialects.postgresql.psycopg.PGDialectAsync_psycopg object at 0x7f5433bfbb60>
-cursor = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f5430a90680>
+self = <sqlalchemy.dialects.postgresql.psycopg.PGDialectAsync_psycopg object at 0x7f8af27f7ce0>
+cursor = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f8af1b35530>
 statement = 'INSERT INTO users (username, password_hash, created_at, updated_at) VALUES (%(username)s::VARCHAR, %(password_hash)s::VARCHAR, %(created_at)s::TIMESTAMP WITH TIME ZONE, %(updated_at)s::TIMESTAMP WITH TIME ZONE) RETURNING users.id'
-parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 666517, tzinfo=datetime.timezone.utc)}
-context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg object at 0x7f5433b5e1b0>
+parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 13, 46, 8, 15426, tzinfo=datetime.timezone.utc)}
+context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg object at 0x7f8af274df40>
 
     def do_execute(self, cursor, statement, parameters, context=None):
 >       cursor.execute(statement, parameters)
@@ -10098,9 +10098,9 @@ context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg obj
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/engine/default.py:1192: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f5430a90680>
+self = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f8af1b35530>
 operation = 'INSERT INTO users (username, password_hash, created_at, updated_at) VALUES (%(username)s::VARCHAR, %(password_hash)s::VARCHAR, %(created_at)s::TIMESTAMP WITH TIME ZONE, %(updated_at)s::TIMESTAMP WITH TIME ZONE) RETURNING users.id'
-parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 666517, tzinfo=datetime.timezone.utc)}
+parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 13, 46, 8, 15426, tzinfo=datetime.timezone.utc)}
 
     def execute(
         self,
@@ -10118,7 +10118,7 @@ parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.date
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/connectors/asyncio.py:261: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <AdaptedConnection <psycopg.AsyncConnection [IDLE] (host=localhost user=postgres database=devorchestra_test) at 0x7f5433bfbe00>>
+self = <AdaptedConnection <psycopg.AsyncConnection [IDLE] (host=localhost user=postgres database=devorchestra_test) at 0x7f8af27f7f80>>
 error = UniqueViolation('duplicate key value violates unique constraint "uq_users_username"\nDETAIL:  Key (username)=(u) already exists.')
 
     def _handle_exception(self, error: Exception) -> NoReturn:
@@ -10128,7 +10128,7 @@ error = UniqueViolation('duplicate key value violates unique constraint "uq_user
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 cls = <class 'sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_connection'>
-dbapi = <sqlalchemy.dialects.postgresql.psycopg.PsycopgAdaptDBAPI object at 0x7f5433bfbb90>
+dbapi = <sqlalchemy.dialects.postgresql.psycopg.PsycopgAdaptDBAPI object at 0x7f8af27f7d10>
 error = UniqueViolation('duplicate key value violates unique constraint "uq_users_username"\nDETAIL:  Key (username)=(u) already exists.')
 
     @classmethod
@@ -10142,9 +10142,9 @@ error = UniqueViolation('duplicate key value violates unique constraint "uq_user
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/connectors/asyncio.py:427: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f5430a90680>
+self = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f8af1b35530>
 operation = 'INSERT INTO users (username, password_hash, created_at, updated_at) VALUES (%(username)s::VARCHAR, %(password_hash)s::VARCHAR, %(created_at)s::TIMESTAMP WITH TIME ZONE, %(updated_at)s::TIMESTAMP WITH TIME ZONE) RETURNING users.id'
-parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 666517, tzinfo=datetime.timezone.utc)}
+parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 13, 46, 8, 15426, tzinfo=datetime.timezone.utc)}
 
     def execute(
         self,
@@ -10158,7 +10158,7 @@ parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.date
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/connectors/asyncio.py:256: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-awaitable = <coroutine object AsyncAdapt_psycopg_cursor._execute_async at 0x7f5433fa3d30>
+awaitable = <coroutine object AsyncAdapt_psycopg_cursor._execute_async at 0x7f8af4b92f20>
 
     def await_(awaitable: Awaitable[_T]) -> _T:
         """Awaits an async function in a sync method.
@@ -10190,7 +10190,7 @@ awaitable = <coroutine object AsyncAdapt_psycopg_cursor._execute_async at 0x7f54
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/util/concurrency.py:171: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-fn = <bound method Session.commit of <sqlalchemy.orm.session.Session object at 0x7f5433b8cef0>>
+fn = <bound method Session.commit of <sqlalchemy.orm.session.Session object at 0x7f8af27f7950>>
 _require_await = False, args = (), kwargs = {}
 
     async def greenlet_spawn(
@@ -10231,9 +10231,9 @@ _require_await = False, args = (), kwargs = {}
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/util/concurrency.py:209: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f5430a90680>
+self = <sqlalchemy.dialects.postgresql.psycopg.AsyncAdapt_psycopg_cursor object at 0x7f8af1b35530>
 operation = 'INSERT INTO users (username, password_hash, created_at, updated_at) VALUES (%(username)s::VARCHAR, %(password_hash)s::VARCHAR, %(created_at)s::TIMESTAMP WITH TIME ZONE, %(updated_at)s::TIMESTAMP WITH TIME ZONE) RETURNING users.id'
-parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 666517, tzinfo=datetime.timezone.utc)}
+parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 13, 46, 8, 15426, tzinfo=datetime.timezone.utc)}
 
     async def _execute_async(self, operation, parameters):
         # override to not use mutex, psycopg3 already has mutex
@@ -10247,9 +10247,9 @@ parameters = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.date
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/dialects/postgresql/psycopg.py:631: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <psycopg.AsyncCursor [closed] [IDLE] (host=localhost user=postgres database=devorchestra_test) at 0x7f5433b0ef90>
+self = <psycopg.AsyncCursor [closed] [IDLE] (host=localhost user=postgres database=devorchestra_test) at 0x7f8af2703050>
 query = 'INSERT INTO users (username, password_hash, created_at, updated_at) VALUES (%(username)s::VARCHAR, %(password_hash)s::VARCHAR, %(created_at)s::TIMESTAMP WITH TIME ZONE, %(updated_at)s::TIMESTAMP WITH TIME ZONE) RETURNING users.id'
-params = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 666517, tzinfo=datetime.timezone.utc)}
+params = {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 13, 46, 8, 15426, tzinfo=datetime.timezone.utc)}
 prepare = None, binary = None
 
     async def execute(
@@ -10273,7 +10273,7 @@ prepare = None, binary = None
 E           sqlalchemy.exc.IntegrityError: (psycopg.errors.UniqueViolation) duplicate key value violates unique constraint "uq_users_username"
 E           DETAIL:  Key (username)=(u) already exists.
 E           [SQL: INSERT INTO users (username, password_hash, created_at, updated_at) VALUES (%(username)s::VARCHAR, %(password_hash)s::VARCHAR, %(created_at)s::TIMESTAMP WITH TIME ZONE, %(updated_at)s::TIMESTAMP WITH TIME ZONE) RETURNING users.id]
-E           [parameters: {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 666517, tzinfo=datetime.timezone.utc)}]
+E           [parameters: {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 13, 46, 8, 15426, tzinfo=datetime.timezone.utc)}]
 E           (Background on this error at: https://sqlalche.me/e/21/gkpj)
 
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/psycopg/cursor_async.py:117: IntegrityError
@@ -10295,7 +10295,7 @@ tests/test_rag.py::test_embed_skips_model_for_empty_input
     def test_embed_skips_model_for_empty_input() -> None:
 
 tests/test_rag.py::test_store_scope_is_per_project
-  tests/test_rag.py:140: PytestWarning: The test <Function test_store_scope_is_per_project> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+  tests/test_rag.py:141: PytestWarning: The test <Function test_store_scope_is_per_project> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
     def test_store_scope_is_per_project(fake_embedder) -> None:
 
 tests/test_workspace.py::test_rejected_commands[rm -rf /]
@@ -10377,11 +10377,11 @@ FAILED backend/tests/test_auth.py::test_duplicate_username_is_rejected - assert 
 FAILED backend/tests/test_db.py::test_json_field_round_trip - sqlalchemy.exc.IntegrityError: (psycopg.errors.UniqueViolation) duplicate key value violates unique constraint "uq_users_username"
 DETAIL:  Key (username)=(u) already exists.
 [SQL: INSERT INTO users (username, password_hash, created_at, updated_at) VALUES (%(username)s::VARCHAR, %(password_hash)s::VARCHAR, %(created_at)s::TIMESTAMP WITH TIME ZONE, %(updated_at)s::TIMESTAMP WITH TIME ZONE) RETURNING users.id]
-[parameters: {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 322902, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 322906, tzinfo=datetime.timezone.utc)}]
+[parameters: {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 12, 29, 13, 46, 7, 717918, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 13, 46, 7, 717920, tzinfo=datetime.timezone.utc)}]
 (Background on this error at: https://sqlalche.me/e/21/gkpj)
 FAILED backend/tests/test_db.py::test_naive_datetime_is_stored_as_utc - sqlalchemy.exc.IntegrityError: (psycopg.errors.UniqueViolation) duplicate key value violates unique constraint "uq_users_username"
 DETAIL:  Key (username)=(u) already exists.
 [SQL: INSERT INTO users (username, password_hash, created_at, updated_at) VALUES (%(username)s::VARCHAR, %(password_hash)s::VARCHAR, %(created_at)s::TIMESTAMP WITH TIME ZONE, %(updated_at)s::TIMESTAMP WITH TIME ZONE) RETURNING users.id]
-[parameters: {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 10, 34, 27, 666517, tzinfo=datetime.timezone.utc)}]
+[parameters: {'username': 'u', 'password_hash': 'x', 'created_at': datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 12, 29, 13, 46, 8, 15426, tzinfo=datetime.timezone.utc)}]
 (Background on this error at: https://sqlalche.me/e/21/gkpj)
-============= 3 failed, 54 passed, 23 warnings, 32 errors in 6.30s =============
+============= 3 failed, 54 passed, 23 warnings, 32 errors in 5.57s =============
