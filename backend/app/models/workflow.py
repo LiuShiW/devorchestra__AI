@@ -16,6 +16,8 @@ class Workflow(TimestampMixin, Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
     name: Mapped[str] = mapped_column(String(100), nullable=False)
     description: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    # 最新版本号；保存新版本时加 1。
+    current_version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
 
 
 class WorkflowVersion(Base):
