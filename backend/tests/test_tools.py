@@ -1,5 +1,6 @@
 """文件工具的单元测试：越界拒绝和输出截断。"""
 
+import sys
 from pathlib import Path
 
 from app.agents.tools import bind_tools, safe_join, truncate
@@ -20,7 +21,11 @@ def test_safe_join_rejects_escape(tmp_path: Path):
     """解析后落在工作区之外的路径被拒绝。"""
     assert safe_join(tmp_path, "src/a.py") is not None
     assert safe_join(tmp_path, "../outside.txt") is None
-    assert safe_join(tmp_path, "C:/Windows/system32") is None
+    # 盘符路径只在 Windows 上是绝对路径。
+    if sys.platform == "win32":
+        assert safe_join(tmp_path, "C:/Windows/system32") is None
+    else:
+        assert safe_join(tmp_path, "/etc/passwd") is None
 
 
 def test_tools_operate_inside_workspace(tmp_path: Path):

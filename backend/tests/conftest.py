@@ -9,7 +9,6 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.core.db import create_db_engine, get_session
 from app.core.events import bus
-from app.core.events import bus
 from app.core.config import Settings, get_settings
 from app.main import app
 from app.models.base import Base
