@@ -1,10 +1,13 @@
 """pytest 公共夹具：数据库会话、HTTP 客户端和已登录令牌。"""
 
 import os
+import uuid
 from collections.abc import AsyncIterator
 
 import pytest
 from httpx import ASGITransport, AsyncClient
+from sqlalchemy import CreateSchema, DropSchema
+from sqlalchemy.ext.asyncio import create_async_engine
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.core.db import create_db_engine, get_session
@@ -38,7 +41,21 @@ async def session(tmp_path, monkeypatch) -> AsyncIterator[AsyncSession]:
     # 每个测试都是全新数据库，运行 ID 从 1 重新开始，事件总线也要清空，避免重放上一个测试的事件。
     bus.clear()
     # create_all 仅用于测试；生产的表结构由 Alembic 迁移管理。
-    engine = create_db_engine(url)
+    schema = None
+    if url.startswith("postgresql"):
+        # PostgreSQL 上没法每个测试换一个库：改用每个测试一个独立的 schema，测试结束再删掉。
+        schema = f"test_{uuid.uuid4().hex}"
+        admin = create_async_engine(url)
+        async with admin.begin() as conn:
+            await conn.execute(CreateSchema(schema))
+        await admin.dispose()
+        engine = create_async_engine(
+            url,
+            connect_args={"server_settings": {"search_path": schema}},
+            execution_options={"schema_translate_map": {None: schema}},
+        )
+    else:
+        engine = create_db_engine(url)
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
     factory = async_sessionmaker(engine, expire_on_commit=False)
@@ -47,6 +64,10 @@ async def session(tmp_path, monkeypatch) -> AsyncIterator[AsyncSession]:
     async with factory() as s:
         yield s
     await engine.dispose()
+    if schema is not None:
+        async with admin.begin() as conn:
+            await conn.execute(DropSchema(schema, cascade=True))
+        await admin.dispose()
 
 
 @pytest.fixture
