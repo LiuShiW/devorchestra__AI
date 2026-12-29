@@ -1,4 +1,104 @@
-ImportError while loading conftest '/home/runner/work/devorchestra__AI/devorchestra__AI/backend/tests/conftest.py'.
-backend/tests/conftest.py:9: in <module>
-    from sqlalchemy import CreateSchema, DropSchema
-E   ImportError: cannot import name 'CreateSchema' from 'sqlalchemy' (/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sqlalchemy/__init__.py)
+
+----------------------------- live log collection ------------------------------
+INFO     alembic.runtime.plugins:plugins.py:37 setup plugin alembic.autogenerate.schemas
+INFO     alembic.runtime.plugins:plugins.py:37 setup plugin alembic.autogenerate.tables
+INFO     alembic.runtime.plugins:plugins.py:37 setup plugin alembic.autogenerate.types
+INFO     alembic.runtime.plugins:plugins.py:37 setup plugin alembic.autogenerate.constraints
+INFO     alembic.runtime.plugins:plugins.py:37 setup plugin alembic.autogenerate.defaults
+INFO     alembic.runtime.plugins:plugins.py:37 setup plugin alembic.autogenerate.comments
+INFO     alembic.runtime.plugins:plugins.py:37 setup plugin alembic.ext.checkconstraint_byname
+
+backend/tests/test_auth.py::test_register_returns_token 
+-------------------------------- live log call ---------------------------------
+INFO     httpx:_client.py:1740 HTTP Request: POST http://test/api/auth/register "HTTP/1.1 201 Created"
+PASSED
+backend/tests/test_auth.py::test_duplicate_username_is_rejected 
+-------------------------------- live log call ---------------------------------
+INFO     httpx:_client.py:1740 HTTP Request: POST http://test/api/auth/register "HTTP/1.1 201 Created"
+INFO     httpx:_client.py:1740 HTTP Request: POST http://test/api/auth/register "HTTP/1.1 409 Conflict"
+PASSED
+backend/tests/test_auth.py::test_weak_username_is_rejected 
+-------------------------------- live log call ---------------------------------
+INFO     httpx:_client.py:1740 HTTP Request: POST http://test/api/auth/register "HTTP/1.1 422 Unprocessable Entity"
+PASSED
+backend/tests/test_auth.py::test_login 
+-------------------------------- live log call ---------------------------------
+INFO     httpx:_client.py:1740 HTTP Request: POST http://test/api/auth/register "HTTP/1.1 201 Created"
+INFO     httpx:_client.py:1740 HTTP Request: POST http://test/api/auth/login "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST http://test/api/auth/login "HTTP/1.1 401 Unauthorized"
+PASSED
+backend/tests/test_auth.py::test_me_requires_valid_token 
+-------------------------------- live log setup --------------------------------
+INFO     httpx:_client.py:1740 HTTP Request: POST http://test/api/auth/register "HTTP/1.1 201 Created"
+-------------------------------- live log call ---------------------------------
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/api/auth/me "HTTP/1.1 401 Unauthorized"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/api/auth/me "HTTP/1.1 401 Unauthorized"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/api/auth/me "HTTP/1.1 200 OK"
+PASSED
+backend/tests/test_auth.py::test_password_is_not_stored_in_plain_text 
+-------------------------------- live log call ---------------------------------
+INFO     httpx:_client.py:1740 HTTP Request: POST http://test/api/auth/register "HTTP/1.1 201 Created"
+PASSED
+backend/tests/test_config.py::test_default_backend_is_sqlite PASSED
+backend/tests/test_config.py::test_database_url_comes_from_env PASSED
+backend/tests/test_db.py::test_engine_accepts_configured_backend PASSED
+backend/tests/test_db.py::test_unknown_backend_is_rejected PASSED
+backend/tests/test_db.py::test_timestamps_round_trip_as_utc PASSED
+backend/tests/test_db.py::test_json_field_round_trip PASSED
+backend/tests/test_db.py::test_foreign_keys_are_enforced PASSED
+backend/tests/test_db.py::test_naive_datetime_is_stored_as_utc PASSED
+backend/tests/test_migrations.py::test_alembic_upgrade_creates_every_table INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, 初始表结构：用户、项目、工作流、工作流版本、角色、运行记录。
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, 角色表增加描述字段并约束同一用户下角色名唯一
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, 工作流增加当前版本号，运行记录增加所属工作流和结果字段
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, 新增运行事件表
+PASSED
+backend/tests/test_migrations.py::test_models_match_migrated_schema INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, 初始表结构：用户、项目、工作流、工作流版本、角色、运行记录。
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, 角色表增加描述字段并约束同一用户下角色名唯一
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, 工作流增加当前版本号，运行记录增加所属工作流和结果字段
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, 新增运行事件表
+PASSED
+backend/tests/test_migrations.py::test_alembic_downgrade_is_clean INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, 初始表结构：用户、项目、工作流、工作流版本、角色、运行记录。
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, 角色表增加描述字段并约束同一用户下角色名唯一
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, 工作流增加当前版本号，运行记录增加所属工作流和结果字段
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, 新增运行事件表
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade 0004 -> 0003, 新增运行事件表
+INFO  [alembic.runtime.migration] Running downgrade 0003 -> 0002, 工作流增加当前版本号，运行记录增加所属工作流和结果字段
+INFO  [alembic.runtime.migration] Running downgrade 0002 -> 0001, 角色表增加描述字段并约束同一用户下角色名唯一
+INFO  [alembic.runtime.migration] Running downgrade 0001 -> , 初始表结构：用户、项目、工作流、工作流版本、角色、运行记录。
+PASSED
+backend/tests/test_projects.py::test_projects_require_login PASSED
+backend/tests/test_projects.py::test_project_crud PASSED
+backend/tests/test_projects.py::test_project_is_invisible_to_other_users PASSED
+backend/tests/test_projects.py::test_health PASSED
+backend/tests/test_prompt.py::test_render_replaces_nested_variables PASSED
+backend/tests/test_prompt.py::test_render_keeps_unknown_variable PASSED
+backend/tests/test_prompt.py::test_render_accepts_spaces_and_plain_values PASSED
+backend/tests/test_rag.py::test_chunk_text_keeps_overlap_and_paragraphs PASSED
+backend/tests/test_rag.py::test_single_long_paragraph_is_split_hard PASSED
+backend/tests/test_rag.py::test_index_reused_when_content_unchanged PASSED
+backend/tests/test_rag.py::test_fingerprint_ignores_order PASSED
+backend/tests/test_rag.py::test_search_returns_most_relevant_and_is_isolated PASSED
+backend/tests/test_rag.py::test_build_context_keeps_short_and_retrieves_long PASSED
+backend/tests/test_rag.py::test_build_context_degrades_to_truncation PASSED
+backend/tests/test_rag.py::test_embed_skips_model_for_empty_input PASSED
+backend/tests/test_rag.py::test_run_injects_rag_context PASSED
+backend/tests/test_rag.py::test_store_scope_is_per_project PASSED
+backend/tests/test_roles.py::test_role_crud PASSED
+backend/tests/test_roles.py::test_duplicate_name_returns_409 PASSED
+backend/tests/test_roles.py::test_roles_are_isolated_between_users PASSED
+backend/tests/test_roles.py::test_invalid_input_is_rejected PASSED
+backend/tests/test_roles.py::test_templates_endpoint PASSED
+backend/tests/test_roles.py::test_tools_endpoint PASSED
+backend/tests/test_stream.py::test_bus_replays_events_after_last_id PASSED
+backend/tests/test_stream.py::test_bus_buffer_is_bounded PASSED
+backend/tests/test_stream.py::test_stream_run_pushes_progress PASSED
+backend/tests/test_stream.py::test_reconnect_skips_delivered_events PASSED
+backend/tests/test_stream.py::test_interrupted_run_keeps_stream_open_until_resume 
