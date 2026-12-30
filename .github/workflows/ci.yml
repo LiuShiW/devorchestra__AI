@@ -11,7 +11,10 @@ permissions:
   contents: write
 
 jobs:
+  # 2026-12-30：项目只在 Windows 上使用，本地 `python -m pytest tests -q` 是验收标准。
+  # 下列三个任务默认停用（`if: false`），保留配置以便以后恢复；只有 frontend 构建仍在运行。
   backend:
+    if: false
     runs-on: ubuntu-latest
     strategy:
       # 同一套测试在两种数据库上各跑一遍；其中一个失败不影响另一个继续。
@@ -87,6 +90,7 @@ jobs:
         working-directory: frontend
 
   docker:
+    if: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
